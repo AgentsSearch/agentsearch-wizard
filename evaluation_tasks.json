@@ -1,0 +1,352 @@
+[
+  {
+    "id": "eval-01",
+    "query": "Search the web for recent breakthroughs in quantum computing and summarize the top 5 results with source links",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "technology",
+    "difficulty": "easy",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Clear single-agent match â€” Exa web search is the obvious winner. Tests basic retrieval + summarization."
+  },
+  {
+    "id": "eval-02",
+    "query": "Check if this bank marketing email complies with FDIC and TILA regulations: 'Dear Valued Customer, Open a Premium Savings Account today and enjoy a guaranteed 5.00% APY â€” the highest rate in the market! No minimum balance required. Your deposits are fully protected up to any amount. Transfer funds now and start earning immediately. This limited-time offer expires March 31. Equal Housing Lender. Member FDIC. Sunrise Community Bank, 1200 Main St, Springfield IL.'",
+    "expected_intent": "analysis",
+    "expected_domain": "finance_compliance",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Narrow domain â€” only Clarid compliance checker is relevant. Tests whether pipeline correctly identifies niche specialist."
+  },
+  {
+    "id": "eval-03",
+    "query": "Find all CVEs related to Apache Log4j published in the last year, show exploit availability, and generate Nuclei detection templates",
+    "expected_intent": "security_analysis",
+    "expected_domain": "cybersecurity",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Multi-step security workflow â€” exploit-intel is the clear match with 17 specialized tools. Tests complex chaining."
+  },
+  {
+    "id": "eval-04",
+    "query": "Analyze Tesla stock movement today and explain why it moved, including analyst sentiment and SEC filing context",
+    "expected_intent": "analysis",
+    "expected_domain": "finance",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 6,
+    "notes": "Multiple viable agents: stock-moves-explained, financial-research, arjunkmrm-tutorials (SEC filings). Tests ranking among partial-match agents."
+  },
+  {
+    "id": "eval-05",
+    "query": "Create a link-in-bio website for my photography portfolio with sections for landscape, portrait, and street photography",
+    "expected_intent": "content_creation",
+    "expected_domain": "web_development",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Unulu is the clear match (AI website builder). Tests whether pipeline discriminates builders from general web tools."
+  },
+  {
+    "id": "eval-06",
+    "query": "Search the Quran for verses about patience during hardship and find related Hadiths on perseverance",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "religious_studies",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Highly specialized domain â€” BalajSaleem/criterion is the only match. Tests niche retrieval capability."
+  },
+  {
+    "id": "eval-07",
+    "query": "I need to set up a Stripe payment integration â€” create a product, set up a price, and generate a checkout session link",
+    "expected_intent": "task_execution",
+    "expected_domain": "payments",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Stripe MCP is the obvious match but has no probed tools. Tests how pipeline handles zero-tool agents with strong descriptions."
+  },
+  {
+    "id": "eval-08",
+    "query": "Compare the risk profiles of the top 5 DeFi yield vaults on Ethereum with APY above 10%",
+    "expected_intent": "analysis",
+    "expected_domain": "defi",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Philidor defi-vaults is the specialist (10 tools). Tests whether pipeline ranks it above generic finance agents."
+  },
+  {
+    "id": "eval-09",
+    "query": "Remove the background from this product photo and upscale it to 4K resolution",
+    "expected_intent": "content_creation",
+    "expected_domain": "image_processing",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 3,
+    "notes": "fasuizu-br/image-tools is the direct match. Tests media processing capability detection."
+  },
+  {
+    "id": "eval-10",
+    "query": "Book a vacation rental in Lisbon for 4 guests, 3 nights in July, with a pool and near the city center",
+    "expected_intent": "task_execution",
+    "expected_domain": "travel",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "lilo-property (59 tools) is the main match. nowah-travel could be a secondary. Tests property search specificity."
+  },
+  {
+    "id": "eval-11",
+    "query": "Deploy a Node.js Express API to AWS with auto-scaling, and set up a PostgreSQL database for it",
+    "expected_intent": "task_execution",
+    "expected_domain": "devops",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 6,
+    "notes": "Qovery MCP server is the cloud deployment specialist. Tests infrastructure + database provisioning chain."
+  },
+  {
+    "id": "eval-12",
+    "query": "Generate an invoice for client 'Acme Corp' with 3 line items, apply 10% VAT, and send it as a PDF",
+    "expected_intent": "task_execution",
+    "expected_domain": "business_operations",
+    "difficulty": "medium",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "berthelius/frihet (business management, 31 tools) is the match. Tests accounting workflow."
+  },
+  {
+    "id": "eval-13",
+    "query": "Search for SaaS project management tools suitable for a 50-person startup, compare pricing tiers, and recommend the top 3",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "software_tools",
+    "difficulty": "medium",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Kibetho/saasforit (150+ SaaS tools indexed) is the specialist. Tests recommendation + comparison capabilities."
+  },
+  {
+    "id": "eval-14",
+    "query": "Scan this URL for phishing indicators and verify it matches the intent of 'downloading a tax form from the IRS': https://example-irs-forms.com/w2",
+    "expected_intent": "security_analysis",
+    "expected_domain": "cybersecurity",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Two competing URL scanners: preclick and urlcheck. Tests whether pipeline can discriminate between similar agents."
+  },
+  {
+    "id": "eval-15",
+    "query": "Draw a system architecture diagram showing a microservices setup with API gateway, auth service, user service, and message queue",
+    "expected_intent": "content_creation",
+    "expected_domain": "software_engineering",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Multiple visual agents: tldraw (canvas drawing), canvs (whiteboard), infranodus (knowledge graphs). Tests diagram-specific ranking."
+  },
+  {
+    "id": "eval-16",
+    "query": "Find flights from London to Tokyo for next month, check visa requirements for UK citizens, and suggest 3 hotels near Shibuya",
+    "expected_intent": "task_execution",
+    "expected_domain": "travel",
+    "difficulty": "hard",
+    "min_subtasks": 4,
+    "max_subtasks": 6,
+    "notes": "nowah-travel (flights, hotels, visas, POIs) is the comprehensive match. Tests multi-capability travel planning."
+  },
+  {
+    "id": "eval-17",
+    "query": "Query my Jira board for all open bugs assigned to me and create a summary report grouped by priority",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "project_management",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Atlassian MCP server is the direct match. Tests enterprise integration capability."
+  },
+  {
+    "id": "eval-18",
+    "query": "Backtest a mean-reversion strategy on AAPL using daily data from the last 2 years with a 20-day lookback window",
+    "expected_intent": "analysis",
+    "expected_domain": "quantitative_finance",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Multiple quant agents: finlab-ai (backtesting + 900 data cols), varrd (validated quant research), cotrader (stock screening). Tests quant specialization."
+  },
+  {
+    "id": "eval-19",
+    "query": "Search Vonage API docs for how to send an SMS using Node.js and generate a working code snippet",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "software_engineering",
+    "difficulty": "easy",
+    "min_subtasks": 2,
+    "max_subtasks": 3,
+    "notes": "Vonage documentation MCP (7 tools including code generator) is the perfect match. Tests doc search + code generation chain."
+  },
+  {
+    "id": "eval-20",
+    "query": "Analyze the population growth trends, fertility rates, and life expectancy for Japan, Nigeria, and Brazil from 2000 to 2024",
+    "expected_intent": "analysis",
+    "expected_domain": "demographics",
+    "difficulty": "medium",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "usewire/un-demographics is the specialist (UN population data, 298 countries). Tests statistical query capability."
+  },
+  {
+    "id": "eval-21",
+    "query": "Generate a C# .NET microservice for a user authentication module with JWT token support",
+    "expected_intent": "content_creation",
+    "expected_domain": "software_engineering",
+    "difficulty": "hard",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "holomodular/servicebricks (microservice ZIP generator) is the match. Tests code generation for specific framework."
+  },
+  {
+    "id": "eval-22",
+    "query": "Build a product roadmap for a mobile fitness app, prioritize features based on user feedback, and create sprint plans for Q3",
+    "expected_intent": "task_execution",
+    "expected_domain": "product_management",
+    "difficulty": "hard",
+    "min_subtasks": 4,
+    "max_subtasks": 6,
+    "notes": "meetsquad (AI Product Manager, 30+ tools) is the specialist. lennys-podcast could provide supplementary PM wisdom."
+  },
+  {
+    "id": "eval-23",
+    "query": "Look up the VIN 1HGCM82633A004352, get the vehicle specs, check for open recalls, and pull any accident history",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "automotive",
+    "difficulty": "medium",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "carsxe (VIN lookup, specs, history, recalls, OBD codes) is the only relevant agent. Tests automotive data chain."
+  },
+  {
+    "id": "eval-24",
+    "query": "Create a mind map of the key themes in 'Thinking, Fast and Slow' by Daniel Kahneman and export it as a shareable link",
+    "expected_intent": "content_creation",
+    "expected_domain": "knowledge_management",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "Multiple agents: infranodus (knowledge graphs), canvs (mind maps), tldraw. Tests knowledge visualization ranking."
+  },
+  {
+    "id": "eval-25",
+    "query": "Set up a feature flag called 'new-checkout-flow' targeting 20% of users in the US, and schedule it to roll out to 100% next Monday",
+    "expected_intent": "task_execution",
+    "expected_domain": "software_engineering",
+    "difficulty": "medium",
+    "min_subtasks": 2,
+    "max_subtasks": 4,
+    "notes": "DevCycle MCP (feature flag management) is the clear match. Tests DevOps-adjacent capability."
+  },
+  {
+    "id": "eval-26",
+    "query": "Assess the litigation risk for a fintech startup entering the EU market â€” check CFPB complaints, regulatory gaps, and compliance requirements",
+    "expected_intent": "analysis",
+    "expected_domain": "legal_compliance",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 6,
+    "notes": "Multiple Ryan-Clinton agents: litigation-intelligence, regulatory-arbitrage-detection, adversarial-regulatory-arbitrage. Tests disambiguation among overlapping specialists."
+  },
+  {
+    "id": "eval-27",
+    "query": "Optimize a lab protocol for CRISPR gene editing in HEK293 cells â€” adjust transfection volumes and incubation times based on cell density",
+    "expected_intent": "task_execution",
+    "expected_domain": "biotechnology",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Elnora-AI (bioprotocol optimization) is the only relevant agent. Tests highly specialized scientific domain."
+  },
+  {
+    "id": "eval-28",
+    "query": "Compare my fantasy football roster with my opponent's for this week and suggest optimal lineup changes based on player projections",
+    "expected_intent": "analysis",
+    "expected_domain": "sports",
+    "difficulty": "medium",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "Two fantasy sports agents: flaim/mcp (ESPN/Yahoo fantasy leagues) and romcdonald9976/chikoh (75 tools, 10 sports). Tests sports analytics ranking."
+  },
+  {
+    "id": "eval-29",
+    "query": "Search my Guru knowledge base for onboarding documentation and compile a new-hire checklist with links to relevant articles",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "knowledge_management",
+    "difficulty": "easy",
+    "min_subtasks": 2,
+    "max_subtasks": 3,
+    "notes": "getguru/mcp-server is the only match. Tests enterprise knowledge base retrieval."
+  },
+  {
+    "id": "eval-30",
+    "query": "Discover trending startups in the climate-tech space, analyze their funding rounds, and assess competitive moats",
+    "expected_intent": "analysis",
+    "expected_domain": "venture_capital",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "startup-ecosystem-intelligence is the specialist. energy-transition-resilience may also be relevant for climate-tech overlap."
+  },
+  {
+    "id": "eval-31",
+    "query": "Verify this AI-generated recipe for chocolate soufflÃ© against standard pastry techniques â€” check temperatures, ratios, and timing",
+    "expected_intent": "analysis",
+    "expected_domain": "food_science",
+    "difficulty": "easy",
+    "min_subtasks": 2,
+    "max_subtasks": 3,
+    "notes": "kaimeilabs/guardian-engine (recipe verification against master SOPs) is the only match. Tests deterministic verification."
+  },
+  {
+    "id": "eval-32",
+    "query": "Search for advertiser products in the 'electronics' category priced under $50 and show me the top 10 deals",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "e_commerce",
+    "difficulty": "easy",
+    "min_subtasks": 2,
+    "max_subtasks": 3,
+    "notes": "nexbid/discovery (product search marketplace, 3 tools) is the clear match. Tests e-commerce search pipeline."
+  },
+  {
+    "id": "eval-33",
+    "query": "Create a TikTok ad campaign targeting 18-25 year olds in the US for a new energy drink, with a $500 daily budget and interest-based targeting",
+    "expected_intent": "task_execution",
+    "expected_domain": "advertising",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "adspirer/ads (cross-platform ad creation, Google Ads + TikTok) is the specialist. Tests ad platform orchestration."
+  },
+  {
+    "id": "eval-34",
+    "query": "Query Microsoft Entra to list all users in the 'Engineering' department, check their MFA enrollment status, and flag non-compliant accounts",
+    "expected_intent": "data_retrieval",
+    "expected_domain": "identity_management",
+    "difficulty": "hard",
+    "min_subtasks": 3,
+    "max_subtasks": 5,
+    "notes": "microsoft/EnterpriseMCP is the only match. Tests enterprise identity management capability."
+  },
+  {
+    "id": "eval-35",
+    "query": "Analyze supply chain disruption risk for shipping routes through the Red Sea â€” forecast delays, assess carrier reliability, and check trade compliance for electronics",
+    "expected_intent": "analysis",
+    "expected_domain": "logistics",
+    "difficulty": "hard",
+    "min_subtasks": 4,
+    "max_subtasks": 6,
+    "notes": "logistics-freight-intelligence (route disruptions, carrier risk, trade compliance, border delays) is the specialist. Tests multi-faceted logistics analysis."
+  }
+]
