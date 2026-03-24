@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentsearch-eval"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.39.0",
+    "matplotlib>=3.8.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+agentsearch-eval = "run_evaluation:main"
+agentsearch-pipeline = "run_pipeline:main"
+
+[tool.setuptools.packages.find]
+include = ["eval_framework*"]

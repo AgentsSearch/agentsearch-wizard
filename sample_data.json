@@ -1,0 +1,79 @@
+{
+  "queries": [
+    {
+      "query_id": "q1",
+      "query_text": "Find a code review agent that can analyze Python repositories",
+      "agents": [
+        {
+          "agent_id": "a1",
+          "agent_output": "I can perform comprehensive Python code reviews including style checks, bug detection, and security analysis across entire repositories.",
+          "theta": 0.85,
+          "sigma": 0.1,
+          "testability_tier": "FULLY_PROBED",
+          "prior_influence": 0.2,
+          "rankings": {"keyword": 1, "semantic": 2, "probe_augmented": 1}
+        },
+        {
+          "agent_id": "a2",
+          "agent_output": "I specialize in generating unit tests for JavaScript applications.",
+          "theta": 0.3,
+          "sigma": 0.25,
+          "testability_tier": "PARTIALLY_PROBED",
+          "prior_influence": 0.5,
+          "rankings": {"keyword": 3, "semantic": 3, "probe_augmented": 3}
+        },
+        {
+          "agent_id": "a3",
+          "agent_output": "I review code for style and potential issues in Python and Java projects, providing detailed feedback on each file.",
+          "theta": 0.7,
+          "sigma": 0.15,
+          "testability_tier": "FULLY_PROBED",
+          "prior_influence": 0.3,
+          "rankings": {"keyword": 2, "semantic": 1, "probe_augmented": 2}
+        }
+      ]
+    },
+    {
+      "query_id": "q2",
+      "query_text": "I need an agent to monitor my cloud infrastructure and alert on anomalies",
+      "agents": [
+        {
+          "agent_id": "a4",
+          "agent_output": "I provide real-time monitoring of AWS, GCP, and Azure resources with ML-based anomaly detection and customizable alerting.",
+          "theta": 0.9,
+          "sigma": 0.08,
+          "testability_tier": "FULLY_PROBED",
+          "prior_influence": 0.15,
+          "rankings": {"keyword": 2, "semantic": 1, "probe_augmented": 1}
+        },
+        {
+          "agent_id": "a5",
+          "agent_output": "I can help you write Terraform scripts for deploying infrastructure.",
+          "theta": 0.2,
+          "sigma": 0.3,
+          "testability_tier": "UNTESTABLE",
+          "prior_influence": 0.6,
+          "rankings": {"keyword": 3, "semantic": 3, "probe_augmented": 4}
+        },
+        {
+          "agent_id": "a6",
+          "agent_output": "I monitor server metrics and send basic email alerts when thresholds are exceeded.",
+          "theta": 0.55,
+          "sigma": 0.2,
+          "testability_tier": "PARTIALLY_PROBED",
+          "prior_influence": 0.4,
+          "rankings": {"keyword": 1, "semantic": 2, "probe_augmented": 2}
+        },
+        {
+          "agent_id": "a7",
+          "agent_output": "I specialize in cloud cost optimization, helping you reduce AWS spending by analyzing usage patterns.",
+          "theta": 0.45,
+          "sigma": 0.18,
+          "testability_tier": "PARTIALLY_PROBED",
+          "prior_influence": 0.35,
+          "rankings": {"keyword": 4, "semantic": 4, "probe_augmented": 3}
+        }
+      ]
+    }
+  ]
+}
