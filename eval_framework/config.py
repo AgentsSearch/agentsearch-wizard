@@ -25,6 +25,7 @@ class ProbeConfig:
 class RankingConfig:
     k: float
     untestable_ceiling: float
+    enrichment_alpha: float
 
 
 @dataclass(frozen=True)

@@ -21,10 +21,13 @@ def load_dataset(path: Path) -> Dataset:
     for q in raw["queries"]:
         agents: list[AgentRecord] = []
         for a in q["agents"]:
+            rank_data = a["rankings"]
             rankings = Rankings(
-                keyword=int(a["rankings"]["keyword"]),
-                semantic=int(a["rankings"]["semantic"]),
-                probe_augmented=int(a["rankings"]["probe_augmented"]),
+                keyword=int(rank_data["keyword"]),
+                semantic=int(rank_data["semantic"]),
+                probe_augmented=int(rank_data["probe_augmented"]),
+                semantic_enriched=int(rank_data.get("semantic_enriched", rank_data["semantic"])),
+                semantic_enriched_fp=int(rank_data.get("semantic_enriched_fp", rank_data.get("semantic_enriched", rank_data["semantic"]))),
             )
             agent = AgentRecord(
                 agent_id=str(a["agent_id"]),
@@ -34,6 +37,17 @@ def load_dataset(path: Path) -> Dataset:
                 testability_tier=TestabilityTier(a["testability_tier"]),
                 prior_influence=float(a["prior_influence"]),
                 rankings=rankings,
+                semantic_score=float(a.get("semantic_score", 0.0)),
+                documentation_quality=a.get("documentation_quality"),
+                arena_elo=a.get("arena_elo"),
+                community_rating=a.get("community_rating"),
+                is_available=bool(a.get("is_available", True)),
+                confidence=float(a.get("confidence", 0.0)),
+                probe_summary=str(a.get("probe_summary", "")),
+                probes_generated=int(a.get("probes_generated", 0)),
+                probes_validated=int(a.get("probes_validated", 0)),
+                probes_executed=int(a.get("probes_executed", 0)),
+                error_code=a.get("error_code"),
             )
             agents.append(agent)
 
@@ -41,6 +55,11 @@ def load_dataset(path: Path) -> Dataset:
             query_id=str(q["query_id"]),
             query_text=str(q["query_text"]),
             agents=agents,
+            task_intent=str(q.get("task_intent", "")),
+            task_domain=str(q.get("task_domain", "")),
+            task_difficulty=float(q.get("task_difficulty", 0.0)),
+            task_node_count=int(q.get("task_node_count", 0)),
+            task_critical_path=q.get("task_critical_path"),
         )
         queries.append(query)
 

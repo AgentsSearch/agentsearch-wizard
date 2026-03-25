@@ -15,6 +15,8 @@ class Rankings:
     keyword: int
     semantic: int
     probe_augmented: int
+    semantic_enriched: int
+    semantic_enriched_fp: int = 0
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,19 @@ class AgentRecord:
     testability_tier: TestabilityTier
     prior_influence: float
     rankings: Rankings
+    # Search signals
+    semantic_score: float = 0.0
+    documentation_quality: float | None = None
+    arena_elo: float | None = None
+    community_rating: float | None = None
+    is_available: bool = True
+    # Probe signals
+    confidence: float = 0.0
+    probe_summary: str = ""
+    probes_generated: int = 0
+    probes_validated: int = 0
+    probes_executed: int = 0
+    error_code: str | None = None
 
 
 @dataclass(frozen=True)
@@ -33,6 +48,12 @@ class QueryRecord:
     query_id: str
     query_text: str
     agents: list[AgentRecord]
+    # Task decomposition metadata (from probe TaskDAG)
+    task_intent: str = ""
+    task_domain: str = ""
+    task_difficulty: float = 0.0
+    task_node_count: int = 0
+    task_critical_path: list[str] | None = None
 
 
 @dataclass(frozen=True)

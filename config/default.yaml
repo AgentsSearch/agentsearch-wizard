@@ -11,6 +11,7 @@ probe:
 ranking:
   k: 1.0
   untestable_ceiling: 0.3
+  enrichment_alpha: 0.3
 
 defaults:
   theta: 0.1

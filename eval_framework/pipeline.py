@@ -18,7 +18,13 @@ from eval_framework.probe_client import (
     ProbeResult,
     TaskDAG,
 )
-from eval_framework.ranking import RankCandidate, compute_rank_scores
+from eval_framework.ranking import (
+    EnrichedCandidate,
+    RankCandidate,
+    compute_enriched_fp_only_scores,
+    compute_enriched_scores,
+    compute_rank_scores,
+)
 from eval_framework.search_client import SearchClient, SearchResult
 from eval_framework.task_loader import EvalTask
 
@@ -105,18 +111,31 @@ class ExecutionPipeline:
                 sigma = pr.sigma
                 tier_str = pr.testability_tier
                 prior_influence = pr.prior_influence
+                confidence = pr.confidence
+                probe_summary = pr.probe_summary
             elif agent_id in vector_agent_ids:
                 # Vector result but probe failed — apply defaults
                 theta = self._config.defaults.theta
                 sigma = self._config.defaults.sigma
                 tier_str = self._config.defaults.testability_tier
                 prior_influence = self._config.defaults.prior_influence
+                confidence = 0.0
+                probe_summary = ""
             else:
                 # Keyword-only result — apply defaults
                 theta = self._config.defaults.theta
                 sigma = self._config.defaults.sigma
                 tier_str = self._config.defaults.testability_tier
                 prior_influence = self._config.defaults.prior_influence
+                confidence = 0.0
+                probe_summary = ""
+
+            # Extract probe execution stats
+            detail = detail_map.get(agent_id)
+            probes_generated = detail.probes_generated if detail else 0
+            probes_validated = detail.probes_validated if detail else 0
+            probes_executed = detail.probes_executed if detail else 0
+            error_code = detail.error_code if detail else None
 
             rank_candidates.append(
                 RankCandidate(
@@ -136,10 +155,34 @@ class ExecutionPipeline:
                 "prior_influence": prior_influence,
                 "keyword_rank": info["keyword_rank"],
                 "semantic_rank": info["semantic_rank"],
+                "semantic_score": info["semantic_score"],
+                "documentation_quality": info["documentation_quality"],
+                "arena_elo": info["arena_elo"],
+                "community_rating": info["community_rating"],
+                "is_available": info["is_available"],
+                "confidence": confidence,
+                "probe_summary": probe_summary,
+                "probes_generated": probes_generated,
+                "probes_validated": probes_validated,
+                "probes_executed": probes_executed,
+                "error_code": error_code,
             }
 
         # Step 5: Compute probe-augmented ranking
         pa_ranks = compute_rank_scores(rank_candidates, self._config.ranking)
+
+        # Step 5b: Compute semantic-enriched ranking
+        enriched_candidates = [
+            EnrichedCandidate(
+                agent_id=aid,
+                theta=d["theta"],
+                testability_tier=d["testability_tier"],
+                semantic_score=d["semantic_score"],
+            )
+            for aid, d in agent_data.items()
+        ]
+        enriched_ranks = compute_enriched_scores(enriched_candidates, self._config.ranking)
+        enriched_fp_ranks = compute_enriched_fp_only_scores(enriched_candidates, self._config.ranking)
 
         # Step 6: Build AgentRecords with rich agent_output
         agents: list[AgentRecord] = []
@@ -165,14 +208,39 @@ class ExecutionPipeline:
                         keyword=data["keyword_rank"],
                         semantic=data["semantic_rank"],
                         probe_augmented=pa_ranks.get(agent_id, self._config.missing_rank),
+                        semantic_enriched=enriched_ranks.get(agent_id, self._config.missing_rank),
+                        semantic_enriched_fp=enriched_fp_ranks.get(agent_id, self._config.missing_rank),
                     ),
+                    semantic_score=data["semantic_score"],
+                    documentation_quality=data["documentation_quality"],
+                    arena_elo=data["arena_elo"],
+                    community_rating=data["community_rating"],
+                    is_available=data["is_available"],
+                    confidence=data["confidence"],
+                    probe_summary=data["probe_summary"],
+                    probes_generated=data["probes_generated"],
+                    probes_validated=data["probes_validated"],
+                    probes_executed=data["probes_executed"],
+                    error_code=data["error_code"],
                 )
             )
+
+        # Extract TaskDAG metadata for QueryRecord
+        task_intent = task_dag.intent if task_dag else ""
+        task_domain = task_dag.domain if task_dag else ""
+        task_difficulty = task_dag.estimated_difficulty if task_dag else 0.0
+        task_node_count = len(task_dag.nodes) if task_dag else 0
+        task_critical_path = task_dag.critical_path if task_dag else None
 
         return QueryRecord(
             query_id=task.task_id,
             query_text=task.query,
             agents=agents,
+            task_intent=task_intent,
+            task_domain=task_domain,
+            task_difficulty=task_difficulty,
+            task_node_count=task_node_count,
+            task_critical_path=task_critical_path,
         )
 
     @staticmethod
@@ -245,6 +313,11 @@ class ExecutionPipeline:
                 "tools": r.tools or [],
                 "semantic_rank": r.rank,
                 "keyword_rank": missing,
+                "semantic_score": r.score,
+                "documentation_quality": r.documentation_quality,
+                "arena_elo": r.arena_elo,
+                "community_rating": r.community_rating,
+                "is_available": r.is_available,
             }
 
         # Add keyword results
@@ -257,6 +330,11 @@ class ExecutionPipeline:
                     "tools": r.tools or [],
                     "semantic_rank": missing,
                     "keyword_rank": r.rank,
+                    "semantic_score": 0.0,
+                    "documentation_quality": r.documentation_quality,
+                    "arena_elo": r.arena_elo,
+                    "community_rating": r.community_rating,
+                    "is_available": r.is_available,
                 }
 
         return merged

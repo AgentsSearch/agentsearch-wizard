@@ -14,7 +14,7 @@ from eval_framework.models import (
     StratifiedNDCG,
 )
 
-CONDITIONS = ["keyword", "semantic", "probe_augmented"]
+CONDITIONS = ["keyword", "semantic", "probe_augmented", "semantic_enriched", "semantic_enriched_fp"]
 
 
 class RankingEvaluator:

@@ -34,8 +34,9 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Evaluation outputs
-eval_output/
+# Evaluation output backups
+eval_output copy/
+eval_output_backup/
 
 # Grade cache
 _grade_cache.json
