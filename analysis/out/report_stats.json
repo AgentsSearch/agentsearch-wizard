@@ -1,0 +1,535 @@
+{
+  "n_queries": 35,
+  "seed": 0,
+  "n_boot": 10000,
+  "conditions": {
+    "keyword": {
+      "ndcg_at_5": {
+        "mean": 0.688490847435191,
+        "ci95": [
+          0.587193756638699,
+          0.7866942003319078
+        ]
+      },
+      "ndcg_at_10": {
+        "mean": 0.8026870403626591,
+        "ci95": [
+          0.7387481636578155,
+          0.8665574140985371
+        ]
+      },
+      "precision_at_5": {
+        "mean": 0.41714285714285715,
+        "ci95": [
+          0.3542857142857143,
+          0.4857142857142856
+        ]
+      },
+      "mrr": {
+        "mean": 0.8495238095238096,
+        "ci95": [
+          0.7514285714285713,
+          0.9380952380952382
+        ]
+      }
+    },
+    "semantic": {
+      "ndcg_at_5": {
+        "mean": 0.7494700911515889,
+        "ci95": [
+          0.6880337311947806,
+          0.8076345525958524
+        ]
+      },
+      "ndcg_at_10": {
+        "mean": 0.8677979796459016,
+        "ci95": [
+          0.8267930619779733,
+          0.9052094302857011
+        ]
+      },
+      "precision_at_5": {
+        "mean": 0.3942857142857143,
+        "ci95": [
+          0.33142857142857135,
+          0.46285714285714286
+        ]
+      },
+      "mrr": {
+        "mean": 0.9428571428571428,
+        "ci95": [
+          0.8857142857142857,
+          0.9857142857142858
+        ]
+      }
+    },
+    "probe_augmented": {
+      "ndcg_at_5": {
+        "mean": 0.7146857547760591,
+        "ci95": [
+          0.6435472777211139,
+          0.7832941841618369
+        ]
+      },
+      "ndcg_at_10": {
+        "mean": 0.8331557269387423,
+        "ci95": [
+          0.7811615164156404,
+          0.881595791571389
+        ]
+      },
+      "precision_at_5": {
+        "mean": 0.3942857142857143,
+        "ci95": [
+          0.33142857142857135,
+          0.46285714285714286
+        ]
+      },
+      "mrr": {
+        "mean": 0.8738095238095238,
+        "ci95": [
+          0.7928571428571428,
+          0.9428571428571428
+        ]
+      }
+    },
+    "semantic_enriched": {
+      "ndcg_at_5": {
+        "mean": 0.7513456418471478,
+        "ci95": [
+          0.6866079465207703,
+          0.8114545418887622
+        ]
+      },
+      "ndcg_at_10": {
+        "mean": 0.869815614009831,
+        "ci95": [
+          0.8259996498950453,
+          0.9094231764878707
+        ]
+      },
+      "precision_at_5": {
+        "mean": 0.3942857142857143,
+        "ci95": [
+          0.33142857142857135,
+          0.46285714285714286
+        ]
+      },
+      "mrr": {
+        "mean": 0.9380952380952382,
+        "ci95": [
+          0.8761904761904761,
+          0.9857142857142858
+        ]
+      }
+    },
+    "semantic_enriched_fp": {
+      "ndcg_at_5": {
+        "mean": 0.7476240539889946,
+        "ci95": [
+          0.6850929756120485,
+          0.8074821544363603
+        ]
+      },
+      "ndcg_at_10": {
+        "mean": 0.8660940261516779,
+        "ci95": [
+          0.8229812346816884,
+          0.9055348611762694
+        ]
+      },
+      "precision_at_5": {
+        "mean": 0.3942857142857143,
+        "ci95": [
+          0.33142857142857135,
+          0.46285714285714286
+        ]
+      },
+      "mrr": {
+        "mean": 0.9285714285714286,
+        "ci95": [
+          0.8714285714285714,
+          0.9857142857142858
+        ]
+      }
+    }
+  },
+  "paired": {
+    "semantic-keyword": {
+      "ndcg_at_5": {
+        "mean_diff": 0.060979243716398124,
+        "ci95": [
+          -0.06172423728106437,
+          0.18827918600196245
+        ],
+        "wins": 15,
+        "losses": 17,
+        "ties": 3,
+        "p_sign_flip": 0.35977,
+        "p_wilcoxon": 0.5127952022244612
+      },
+      "ndcg_at_10": {
+        "mean_diff": 0.06511093928324241,
+        "ci95": [
+          -0.014606346047653327,
+          0.1467656936635256
+        ],
+        "wins": 15,
+        "losses": 17,
+        "ties": 3,
+        "p_sign_flip": 0.128245,
+        "p_wilcoxon": 0.28647510805437393
+      },
+      "precision_at_5": {
+        "mean_diff": -0.022857142857142857,
+        "ci95": [
+          -0.09142857142857143,
+          0.05142857142857143
+        ],
+        "wins": 10,
+        "losses": 15,
+        "ties": 10,
+        "p_sign_flip": 0.649775,
+        "p_wilcoxon": 0.26952226400021373
+      },
+      "mrr": {
+        "mean_diff": 0.09333333333333334,
+        "ci95": [
+          -0.020952380952380948,
+          0.21145238095238064
+        ],
+        "wins": 8,
+        "losses": 4,
+        "ties": 23,
+        "p_sign_flip": 0.14794921875,
+        "p_wilcoxon": 0.06787109375
+      }
+    },
+    "semantic_enriched-semantic": {
+      "ndcg_at_5": {
+        "mean_diff": 0.001875550695558765,
+        "ci95": [
+          -0.014599450091215016,
+          0.02435552305773081
+        ],
+        "wins": 2,
+        "losses": 4,
+        "ties": 29,
+        "p_sign_flip": 0.9375,
+        "p_wilcoxon": 0.6875
+      },
+      "ndcg_at_10": {
+        "mean_diff": 0.0020176343639294486,
+        "ci95": [
+          -0.014210036216978849,
+          0.023680680504434438
+        ],
+        "wins": 2,
+        "losses": 4,
+        "ties": 29,
+        "p_sign_flip": 0.9375,
+        "p_wilcoxon": 0.6875
+      },
+      "precision_at_5": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 35,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      },
+      "mrr": {
+        "mean_diff": -0.004761904761904764,
+        "ci95": [
+          -0.04761904761904762,
+          0.03809523809523809
+        ],
+        "wins": 1,
+        "losses": 2,
+        "ties": 32,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      }
+    },
+    "semantic_enriched_fp-semantic": {
+      "ndcg_at_5": {
+        "mean_diff": -0.0018460371625944288,
+        "ci95": [
+          -0.007857753378491867,
+          0.0023196418907085806
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 33,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      },
+      "ndcg_at_10": {
+        "mean_diff": -0.0017039534942237422,
+        "ci95": [
+          -0.0074315023733798075,
+          0.0023196418907085806
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 33,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      },
+      "precision_at_5": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 35,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      },
+      "mrr": {
+        "mean_diff": -0.014285714285714285,
+        "ci95": [
+          -0.04285714285714286,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 34,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      }
+    },
+    "probe_augmented-semantic": {
+      "ndcg_at_5": {
+        "mean_diff": -0.03478433637552989,
+        "ci95": [
+          -0.0845787044905023,
+          0.015197609103937445
+        ],
+        "wins": 6,
+        "losses": 17,
+        "ties": 12,
+        "p_sign_flip": 0.18758,
+        "p_wilcoxon": 0.06792100049774849
+      },
+      "ndcg_at_10": {
+        "mean_diff": -0.034642252707159225,
+        "ci95": [
+          -0.08455499156758131,
+          0.015504609017585675
+        ],
+        "wins": 6,
+        "losses": 17,
+        "ties": 12,
+        "p_sign_flip": 0.19035,
+        "p_wilcoxon": 0.06565917990224962
+      },
+      "precision_at_5": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 35,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      },
+      "mrr": {
+        "mean_diff": -0.06904761904761905,
+        "ci95": [
+          -0.15714285714285714,
+          0.009523809523809523
+        ],
+        "wins": 2,
+        "losses": 7,
+        "ties": 26,
+        "p_sign_flip": 0.15234375,
+        "p_wilcoxon": 0.15234375
+      }
+    },
+    "semantic_enriched-semantic_enriched_fp": {
+      "ndcg_at_5": {
+        "mean_diff": 0.0037215878581531936,
+        "ci95": [
+          -0.011652571604707892,
+          0.025298743057514558
+        ],
+        "wins": 1,
+        "losses": 3,
+        "ties": 31,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 0.875
+      },
+      "ndcg_at_10": {
+        "mean_diff": 0.0037215878581531906,
+        "ci95": [
+          -0.011652571604707895,
+          0.0253175237453058
+        ],
+        "wins": 1,
+        "losses": 3,
+        "ties": 31,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 0.875
+      },
+      "precision_at_5": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 35,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      },
+      "mrr": {
+        "mean_diff": 0.009523809523809523,
+        "ci95": [
+          -0.014285714285714285,
+          0.04285714285714286
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 33,
+        "p_sign_flip": 1.0,
+        "p_wilcoxon": 1.0
+      }
+    }
+  },
+  "coverage": {
+    "n_queries": 35,
+    "n_pairs": 309,
+    "n_unique_agents": 101,
+    "pairs_by_tier": {
+      "UNTESTABLE": 242,
+      "FULLY_PROBED": 30,
+      "PARTIALLY_PROBED": 37
+    },
+    "pairs_by_source_and_tier": {
+      "keyword_only/UNTESTABLE": 134,
+      "semantic_top5/FULLY_PROBED": 30,
+      "semantic_top5/PARTIALLY_PROBED": 37,
+      "semantic_top5/UNTESTABLE": 108
+    },
+    "sent_to_probing": 175,
+    "sent_to_probing_by_outcome": {
+      "executed_all_discarded_low_confidence": 27,
+      "FULLY_PROBED": 30,
+      "no_probe_generated": 78,
+      "PARTIALLY_PROBED": 37,
+      "error:PROBE_VALIDATION_FAILED": 3
+    },
+    "queries_with_any_fully_probed": 22,
+    "queries_with_any_probed": 28,
+    "queries_with_2plus_fully_probed": 8,
+    "candidates_per_query": {
+      "9": 22,
+      "6": 1,
+      "8": 6,
+      "10": 5,
+      "7": 1
+    }
+  },
+  "stratified_saved": [
+    {
+      "tier": "UNTESTABLE",
+      "condition": "keyword",
+      "ndcg_at_5": 0.6177591664099898,
+      "count": 242
+    },
+    {
+      "tier": "FULLY_PROBED",
+      "condition": "keyword",
+      "ndcg_at_5": 0.8089412536813867,
+      "count": 30
+    },
+    {
+      "tier": "UNTESTABLE",
+      "condition": "semantic",
+      "ndcg_at_5": 0.5400762200371734,
+      "count": 242
+    },
+    {
+      "tier": "FULLY_PROBED",
+      "condition": "semantic",
+      "ndcg_at_5": 0.8181818181818182,
+      "count": 30
+    },
+    {
+      "tier": "UNTESTABLE",
+      "condition": "probe_augmented",
+      "ndcg_at_5": 0.5135522391426056,
+      "count": 242
+    },
+    {
+      "tier": "FULLY_PROBED",
+      "condition": "probe_augmented",
+      "ndcg_at_5": 0.7753894130969737,
+      "count": 30
+    },
+    {
+      "tier": "UNTESTABLE",
+      "condition": "semantic_enriched",
+      "ndcg_at_5": 0.5400762200371734,
+      "count": 242
+    },
+    {
+      "tier": "FULLY_PROBED",
+      "condition": "semantic_enriched",
+      "ndcg_at_5": 0.8014058978896117,
+      "count": 30
+    },
+    {
+      "tier": "UNTESTABLE",
+      "condition": "semantic_enriched_fp",
+      "ndcg_at_5": 0.5400762200371734,
+      "count": 242
+    },
+    {
+      "tier": "FULLY_PROBED",
+      "condition": "semantic_enriched_fp",
+      "ndcg_at_5": 0.8014058978896117,
+      "count": 30
+    },
+    {
+      "tier": "PARTIALLY_PROBED",
+      "condition": "keyword",
+      "ndcg_at_5": 0.4054418540521903,
+      "count": 37
+    },
+    {
+      "tier": "PARTIALLY_PROBED",
+      "condition": "semantic",
+      "ndcg_at_5": 0.4054418540521903,
+      "count": 37
+    },
+    {
+      "tier": "PARTIALLY_PROBED",
+      "condition": "probe_augmented",
+      "ndcg_at_5": 0.37553906850649615,
+      "count": 37
+    },
+    {
+      "tier": "PARTIALLY_PROBED",
+      "condition": "semantic_enriched",
+      "ndcg_at_5": 0.3886659337599838,
+      "count": 37
+    },
+    {
+      "tier": "PARTIALLY_PROBED",
+      "condition": "semantic_enriched_fp",
+      "ndcg_at_5": 0.4054418540521903,
+      "count": 37
+    }
+  ]
+}
