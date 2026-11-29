@@ -40,6 +40,13 @@ def main() -> None:
         action="store_true",
         help="Hide probe outcomes from the judge and use _grade_cache_blind.json.",
     )
+    parser.add_argument(
+        "--judge-blind-prompt",
+        choices=["neutral", "original"],
+        default="neutral",
+        help="With --judge-blind-to-probes: 'neutral' drops probe criteria from the rubric; "
+             "'original' keeps the March wording and only strips the probe lines.",
+    )
     args = parser.parse_args()
 
     output_dir: Path = args.output_dir
@@ -57,6 +64,7 @@ def main() -> None:
         output_dir=output_dir,
         model=args.judge_model,
         blind_to_probes=args.judge_blind_to_probes,
+        blind_prompt=args.judge_blind_prompt,
     )
     grades = judge.batch_grade(dataset)
     print(f"  {len(grades)} grades collected.\n")

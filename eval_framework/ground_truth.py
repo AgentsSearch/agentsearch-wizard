@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import threading
 import time
@@ -90,16 +91,33 @@ class GroundTruthJudge:
         output_dir: Path,
         model: str = "claude-opus-4-6",
         blind_to_probes: bool = False,
+        blind_prompt: str = "neutral",
     ) -> None:
+        """blind_prompt chooses the prompt used when blind_to_probes is set:
+        "neutral" drops the probe criteria from the rubric; "original" keeps the
+        March wording and only strips the probe lines from the profile. Running
+        both separates the effect of hiding probes from the effect of rewording.
+        """
+        if blind_prompt not in ("neutral", "original"):
+            raise ValueError(f"blind_prompt must be 'neutral' or 'original', got {blind_prompt!r}")
         self._client = anthropic.Anthropic()
         self._model = model
         self._blind = blind_to_probes
-        self._prompt = _JUDGE_PROMPT_BLIND if blind_to_probes else _JUDGE_PROMPT
+        self._blind_prompt = blind_prompt
+        if blind_to_probes and blind_prompt == "neutral":
+            self._prompt = _JUDGE_PROMPT_BLIND
+        else:
+            self._prompt = _JUDGE_PROMPT
         self._output_dir = output_dir
         self._output_dir.mkdir(parents=True, exist_ok=True)
-        # Separate caches: cache keys are query::agent only, so mixing the two
-        # judges in one file would silently reuse labels from the other one.
-        cache_name = "_grade_cache_blind.json" if blind_to_probes else "_grade_cache.json"
+        # Separate cache per judge variant, so labels from one never stand in
+        # for another.
+        if not blind_to_probes:
+            cache_name = "_grade_cache.json"
+        elif blind_prompt == "neutral":
+            cache_name = "_grade_cache_blind.json"
+        else:
+            cache_name = "_grade_cache_blind_original_prompt.json"
         self._cache_path = self._output_dir / cache_name
         self._cache: dict[str, dict] = self._load_cache()
         self._lock = threading.Lock()
@@ -121,11 +139,22 @@ class GroundTruthJudge:
         agent_id: str,
         agent_output: str,
     ) -> RelevanceGrade:
-        """Return a cached grade or call the judge API."""
-        cache_key = f"{query_id}::{agent_id}"
+        """Return a cached grade or call the judge API.
 
-        if cache_key in self._cache:
-            entry = self._cache[cache_key]
+        The cache key is query_id::agent_id. New entries also store a hash of the
+        full prompt. A cached entry whose hash does not match the current prompt
+        (the query text or the profile changed) is graded again. Entries without
+        a hash (made before this change) are reused, as before.
+        """
+        cache_key = f"{query_id}::{agent_id}"
+        if self._blind:
+            agent_output = strip_probe_results(agent_output)
+        prompt_hash = hashlib.sha256(
+            self._prompt.format(query_text=query_text, agent_output=agent_output).encode()
+        ).hexdigest()
+
+        entry = self._cache.get(cache_key)
+        if entry is not None and entry.get("prompt_sha256", prompt_hash) == prompt_hash:
             return RelevanceGrade(
                 query_id=query_id,
                 agent_id=agent_id,
@@ -134,11 +163,11 @@ class GroundTruthJudge:
                 judge_confidence=entry["confidence"],
             )
 
-        if self._blind:
-            agent_output = strip_probe_results(agent_output)
         result = self._call_judge(query_text, agent_output)
-        # Record which judge made the label, for reproducibility.
-        result = {**result, "model": self._model, "blind_to_probes": self._blind}
+        # Record which judge and which exact prompt made the label.
+        result = {**result, "model": self._model, "blind_to_probes": self._blind,
+                  "blind_prompt": self._blind_prompt if self._blind else None,
+                  "prompt_sha256": prompt_hash}
 
         with self._lock:
             self._cache[cache_key] = result

@@ -58,3 +58,28 @@ def test_default_judge_unchanged(tmp_path, monkeypatch):
     j.grade("q1", "query", "a1", OUTPUT)
     assert "P1: PASS" in seen["prompt_output"]
     assert (tmp_path / "_grade_cache.json").exists()
+
+
+def test_changed_prompt_is_regraded_old_entries_reused(tmp_path, monkeypatch):
+    j, seen = _judge(tmp_path, monkeypatch, blind=False)
+    calls = []
+    orig = j._call_judge
+    j._call_judge = lambda q, o: (calls.append(q), orig(q, o))[1]
+    j.grade("q1", "query v1", "a1", OUTPUT)
+    j.grade("q1", "query v1", "a1", OUTPUT)          # same prompt: cached
+    assert len(calls) == 1
+    j.grade("q1", "query v2", "a1", OUTPUT)          # query text changed: regraded
+    assert len(calls) == 2
+    # An entry from before the hash existed is reused as it was.
+    j._cache["q2::a2"] = {"grade": 2, "justification": "old", "confidence": 0.9}
+    assert j.grade("q2", "anything", "a2", OUTPUT).grade == 2
+    assert len(calls) == 2
+
+
+def test_blind_original_prompt_variant(tmp_path, monkeypatch):
+    monkeypatch.setattr(ground_truth.anthropic, "Anthropic", lambda: _FakeClient())
+    j = GroundTruthJudge(output_dir=tmp_path, blind_to_probes=True, blind_prompt="original")
+    j._call_judge = lambda q, o: {"grade": 1, "justification": "j", "confidence": 0.9}
+    j.grade("q1", "query", "a1", OUTPUT)
+    assert j._prompt == ground_truth._JUDGE_PROMPT
+    assert (tmp_path / "_grade_cache_blind_original_prompt.json").exists()
