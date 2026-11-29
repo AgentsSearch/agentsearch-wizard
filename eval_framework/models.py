@@ -125,3 +125,6 @@ class CalibrationResults:
     ece: float
     buckets: list[CalibrationBucket]
     ece_by_tier: dict[str, float]
+    # Prior vs posterior on the same pairs, per probed tier. Empty when the
+    # dataset has no prior_theta (datasets made before March 2026 fixes).
+    paired_prior_vs_posterior: dict[str, dict] = field(default_factory=dict)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import random
 from dataclasses import asdict
 from pathlib import Path
 
@@ -63,10 +64,13 @@ class CalibrationEvaluator:
             tier_buckets = self._compute_buckets(recs)
             ece_by_tier[tier] = self._compute_ece(tier_buckets, len(recs))
 
+        paired = self.paired_prior_vs_posterior()
+
         results = CalibrationResults(
             ece=ece,
             buckets=buckets,
             ece_by_tier=ece_by_tier,
+            paired_prior_vs_posterior=paired,
         )
 
         self._plot_reliability(buckets)
@@ -75,8 +79,75 @@ class CalibrationEvaluator:
         print(f"\n  Overall ECE: {ece:.4f}")
         for tier, val in ece_by_tier.items():
             print(f"  ECE ({tier}): {val:.4f}")
+        if not paired:
+            print("  Paired prior vs posterior: skipped (dataset has no prior_theta)")
+        for stratum, r in paired.items():
+            print(
+                f"  Paired {stratum} (n={r['n_pairs']}): ECE prior {r['ece_prior']:.4f} -> "
+                f"posterior {r['ece_posterior']:.4f}; Brier {r['brier_prior']:.4f} -> "
+                f"{r['brier_posterior']:.4f} (diff CI95 {r['brier_diff_ci95'][0]:+.4f}, "
+                f"{r['brier_diff_ci95'][1]:+.4f})"
+            )
 
         return results
+
+    def paired_prior_vs_posterior(
+        self, n_boot: int = 10_000, seed: int = 0,
+    ) -> dict[str, dict]:
+        """Compare prior and posterior calibration on the same query-agent pairs.
+
+        Comparing ECE across tiers mixes different pairs, so a tier can look
+        worse because its pairs are harder, not because probing hurt. Here each
+        probed pair contributes both its prior and its posterior, so any
+        difference comes from the probes alone. The CI on the Brier difference
+        resamples queries, since pairs in a query share the query.
+        """
+        rows: dict[str, list[tuple[str, float, float, int]]] = {
+            "PARTIALLY_PROBED": [], "FULLY_PROBED": [], "ANY_PROBED": [],
+        }
+        for query in self._dataset.queries:
+            for agent in query.agents:
+                tier = agent.testability_tier.value
+                if tier == "UNTESTABLE" or agent.prior_theta is None:
+                    continue
+                grade = self._grade_lookup.get((query.query_id, agent.agent_id), 0)
+                row = (query.query_id, agent.prior_theta, agent.theta, 1 if grade >= 1 else 0)
+                rows[tier].append(row)
+                rows["ANY_PROBED"].append(row)
+
+        rng = random.Random(seed)
+        out: dict[str, dict] = {}
+        for stratum, rs in rows.items():
+            if not rs:
+                continue
+            prior_recs = [(p, y, stratum) for _, p, _, y in rs]
+            post_recs = [(t, y, stratum) for _, _, t, y in rs]
+            brier_prior = sum((p - y) ** 2 for _, p, _, y in rs) / len(rs)
+            brier_post = sum((t - y) ** 2 for _, _, t, y in rs) / len(rs)
+
+            by_query: dict[str, list[float]] = {}
+            for qid, p, t, y in rs:
+                by_query.setdefault(qid, []).append((t - y) ** 2 - (p - y) ** 2)
+            clusters = list(by_query.values())
+            diffs = []
+            for _ in range(n_boot):
+                sample = [rng.choice(clusters) for _ in clusters]
+                flat = [v for c in sample for v in c]
+                diffs.append(sum(flat) / len(flat))
+            diffs.sort()
+            lo = diffs[int(0.025 * n_boot)]
+            hi = diffs[int(0.975 * n_boot) - 1]
+
+            out[stratum] = {
+                "n_pairs": len(rs),
+                "n_queries": len(clusters),
+                "ece_prior": self._compute_ece(self._compute_buckets(prior_recs), len(rs)),
+                "ece_posterior": self._compute_ece(self._compute_buckets(post_recs), len(rs)),
+                "brier_prior": brier_prior,
+                "brier_posterior": brier_post,
+                "brier_diff_ci95": [lo, hi],
+            }
+        return out
 
     @staticmethod
     def _compute_buckets(
