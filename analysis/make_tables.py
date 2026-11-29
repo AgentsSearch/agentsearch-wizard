@@ -155,6 +155,9 @@ def macros(stats: dict, rr: dict) -> str:
     for cnd, tag in [("keyword", "Kw"), ("semantic", "Sem"), ("probe_augmented", "Probe"),
                      ("semantic_enriched", "Enr"), ("semantic_enriched_fp", "EnrFp")]:
         m[f"NDCG{tag}"] = f"{stats['conditions'][cnd]['ndcg_at_5']['mean']:.4f}"
+    m["NChangedEnrSem"] = p["semantic_enriched-semantic"]["ndcg_at_5"]["wins"] + p["semantic_enriched-semantic"]["ndcg_at_5"]["losses"]
+    m["PctUTofSent"] = f"{100 * s.get('semantic_top5/UNTESTABLE', 0) / c['sent_to_probing']:.1f}"
+    m["PctUTofAll"] = f"{100 * (s.get('semantic_top5/UNTESTABLE', 0) + s.get('keyword_only/UNTESTABLE', 0)) / c['n_pairs']:.1f}"
     b = stats["birt_shrinkage"]
     m["ShrinkFP"] = f"{b['FULLY_PROBED']['mean_shrink_estimate']:.2f}"
     m["ShrinkFPMax"] = f"{b['FULLY_PROBED']['max_shrink_estimate']:.2f}"
@@ -166,7 +169,50 @@ def macros(stats: dict, rr: dict) -> str:
     m["ChangedEnr"] = sv["changed_semantic_enriched"]
     m["ChangedEnrFp"] = sv["changed_semantic_enriched_fp"]
     m["ChangedProbe"] = sv["changed_probe_augmented"]
-    lines = [HEADER] + [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in m.items()]
+    def signed(v):
+        # Signed numbers get a real minus sign in text and in maths.
+        v = str(v)
+        return f"\\ensuremath{{{v}}}" if v[:1] in "+-" else v
+    la_path = Path(__file__).resolve().parent / "out" / "label_analyses.json"
+    if la_path.exists():
+        la = json.loads(la_path.read_text())
+        ro = la["reorders"]
+        m["ReorderEnr"] = ro["semantic_enriched"]["top5_order_changed"]
+        m["ReorderEnrFp"] = ro["semantic_enriched_fp"]["top5_order_changed"]
+        m["ReorderProbe"] = ro["probe_augmented"]["top5_order_changed"]
+        m["MovedProbe"] = ro["probe_augmented"]["ndcg5_changed"]
+        m["MovedEnrFp"] = ro["semantic_enriched_fp"]["ndcg5_changed"]
+        h = la["headroom"]
+        m["OracleNDCG"] = f"{h['oracle_rerank_semantic_top5_ndcg5']:.3f}"
+        m["RandomNDCG"] = f"{h['random_order_ndcg5']:.3f}"
+        m["Headroom"] = f"{h['oracle_rerank_semantic_top5_ndcg5'] - stats['conditions']['semantic']['ndcg_at_5']['mean']:.3f}"
+        pv = la["probe_vs_relevance"]
+        m["NProbedPairs"] = pv["n_probed"]
+        m["PassRel"], m["PassN"] = pv["any_pass_relevant"]
+        m["FailRel"], m["FailN"] = pv["only_fail_relevant"]
+        m["PassFailP"] = f"{pv['fisher_p']:.2f}"
+        m["AUCPass"] = f"{pv['auc_pass_fraction']:.2f}"
+        m["AUCThetaFP"] = f"{pv['auc_theta_fp']:.2f}"
+        m["AUCSemFP"] = f"{pv['auc_semantic_fp']:.2f}"
+        m["NoProbeRel"], m["NoProbeN"] = la["no_probe_relevant"]
+        m["RelSem"], m["NSemPool"] = la["relevant_by_source"]["semantic_top5"]
+        m["RelKw"], m["NKwPool"] = la["relevant_by_source"]["keyword_only"]
+        c = la["calibration"]
+        m["BaseRate"] = f"{c['base_rate']:.2f}"
+        m["BrierTheta"] = f"{c['brier_theta_all']:.3f}"
+        m["BrierConst"] = f"{c['brier_constant_all']:.3f}"
+        m["ECEUTSem"] = f"{c['untestable_semantic']['ece']:.3f}"
+        m["ECEUTKw"] = f"{c['untestable_keyword_only']['ece']:.3f}"
+        bd = la["birt_correction_delta_ndcg5"]
+        m["DeltaFixEnr"] = f"{bd['semantic_enriched']:+.4f}"
+        m["DeltaFixProbe"] = f"{bd['probe_augmented']:+.4f}"
+        fg = la["fully_probed_groups"]
+        m["FPGroups"], m["FPSingletons"] = fg["n_groups"], fg["singletons"]
+        m["FPDeciding"] = len(fg["queries_where_enriched_differs"])
+        m["MDE"] = f"{la['power']['min_detectable_effect_80pct']:.3f}"
+        st = la["probe_sign_test"]
+        m["ProbeBinomP"] = f"{st['binomial_p']:.3f}"
+    lines = [HEADER] + [f"\\newcommand{{\\{k}}}{{{signed(v)}}}" for k, v in m.items()]
     return "\n".join(lines) + "\n"
 
 

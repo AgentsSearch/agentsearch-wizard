@@ -1,0 +1,116 @@
+{
+ "reorders": {
+  "semantic_enriched": {
+   "top5_order_changed": 14,
+   "ndcg5_changed": 6,
+   "same_top5_set": 35
+  },
+  "semantic_enriched_fp": {
+   "top5_order_changed": 5,
+   "ndcg5_changed": 2,
+   "same_top5_set": 35
+  },
+  "probe_augmented": {
+   "top5_order_changed": 34,
+   "ndcg5_changed": 23,
+   "same_top5_set": 35
+  }
+ },
+ "headroom": {
+  "oracle_rerank_semantic_top5_ndcg5": 0.7980135033005448,
+  "random_order_ndcg5": 0.4329096113970442
+ },
+ "probe_vs_relevance": {
+  "n_probed": 67,
+  "any_pass_relevant": [
+   26,
+   51
+  ],
+  "only_fail_relevant": [
+   7,
+   16
+  ],
+  "fisher_p": 0.7756840327739294,
+  "auc_pass_fraction": 0.516042780748663,
+  "auc_theta_probed": 0.8511586452762924,
+  "auc_semantic_probed": 0.8368983957219251,
+  "auc_theta_fp": 0.7954545454545454,
+  "auc_semantic_fp": 0.8522727272727273
+ },
+ "no_probe_relevant": [
+  19,
+  78
+ ],
+ "relevant_by_source": {
+  "semantic_top5": [
+   69,
+   175
+  ],
+  "keyword_only": [
+   36,
+   134
+  ]
+ },
+ "calibration": {
+  "base_rate": 0.33980582524271846,
+  "brier_theta_all": 0.20328687566161505,
+  "brier_constant_all": 0.22433782637383354,
+  "untestable_semantic": {
+   "n": 108,
+   "ece": 0.08918329772079762,
+   "brier_theta": 0.1909221224798652,
+   "brier_constant": 0.2222222222222223
+  },
+  "untestable_keyword_only": {
+   "n": 134,
+   "ece": 0.16865671641791047,
+   "brier_theta": 0.22492537313432837,
+   "brier_constant": 0.19648028514145688
+  }
+ },
+ "birt_correction_delta_ndcg5": {
+  "semantic_enriched": 0.0,
+  "semantic_enriched_fp": 0.0,
+  "probe_augmented": -0.0017555013701282
+ },
+ "fully_probed_groups": {
+  "n_groups": 22,
+  "singletons": 14,
+  "sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "queries_where_enriched_differs": [
+   "eval-01"
+  ]
+ },
+ "power": {
+  "paired_sd_enr_sem": 0.059456823656978915,
+  "min_detectable_effect_80pct": 0.028156036493826437
+ },
+ "probe_sign_test": {
+  "wins": 6,
+  "losses": 17,
+  "binomial_p": 0.03468966484069824
+ }
+}
