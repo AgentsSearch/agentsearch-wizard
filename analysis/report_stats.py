@@ -113,6 +113,69 @@ def coverage(dataset: dict) -> dict:
     }
 
 
+def birt_shrinkage(dataset: dict) -> dict:
+    """Rough size of the March BIRT error for probed pairs.
+
+    The old update unrolls to theta_n = (mu * P0 + sum_i e_i) / P_n, where
+    e_i = a_i (x_i - p_i). The corrected update is close to mu + sum_i e_i / P_i.
+    So the old theta sits below the corrected one by about (1 - rho) * mu, with
+    rho = P0 / P_n the saved prior influence. mu was not saved; theta / rho is
+    used in its place, which ignores the probe evidence term.
+    """
+    out = {}
+    for tier in ("PARTIALLY_PROBED", "FULLY_PROBED"):
+        xs = [a for q in dataset["queries"] for a in q["agents"] if a["testability_tier"] == tier]
+        rho = np.array([a["prior_influence"] for a in xs])
+        theta = np.array([a["theta"] for a in xs])
+        shrink = (1 - rho) * theta / rho
+        out[tier] = {
+            "n": len(xs),
+            "mean_prior_influence": float(rho.mean()),
+            "mean_shrink_estimate": float(shrink.mean()),
+            "max_shrink_estimate": float(shrink.max()),
+        }
+    return out
+
+
+def birt_sensitivity(dataset: dict) -> dict:
+    """Rebuild the probe rankings from dataset fields, then again with theta / rho
+    for probed pairs (the approximate correction above). Counts queries whose
+    ranking changes. Also checks the saved ranks are reproduced exactly."""
+    from eval_framework.config import load_config
+    from eval_framework.ranking import (
+        EnrichedCandidate, RankCandidate, compute_enriched_fp_only_scores,
+        compute_enriched_scores, compute_rank_scores,
+    )
+    cfg = load_config(Path(__file__).resolve().parent.parent / "config" / "default.yaml").ranking
+
+    def th(a, corr):
+        if corr and a["testability_tier"] != "UNTESTABLE":
+            return min(1.0, a["theta"] / a["prior_influence"])
+        return a["theta"]
+
+    def enr(A, corr, fn):
+        return fn([EnrichedCandidate(a["agent_id"], th(a, corr), a["testability_tier"], a["semantic_score"]) for a in A], cfg)
+
+    def lcb(A, corr):
+        return compute_rank_scores([RankCandidate(a["agent_id"], th(a, corr), a["sigma"], a["prior_influence"],
+                                                  a["testability_tier"]) for a in A], cfg)
+
+    res = {"saved_ranks_reproduced": 0, "changed_semantic_enriched": 0,
+           "changed_semantic_enriched_fp": 0, "changed_probe_augmented": 0}
+    for q in dataset["queries"]:
+        A = q["agents"]
+        saved_ok = (
+            enr(A, False, compute_enriched_scores) == {a["agent_id"]: a["rankings"]["semantic_enriched"] for a in A}
+            and enr(A, False, compute_enriched_fp_only_scores) == {a["agent_id"]: a["rankings"]["semantic_enriched_fp"] for a in A}
+            and lcb(A, False) == {a["agent_id"]: a["rankings"]["probe_augmented"] for a in A}
+        )
+        res["saved_ranks_reproduced"] += int(saved_ok)
+        res["changed_semantic_enriched"] += int(enr(A, False, compute_enriched_scores) != enr(A, True, compute_enriched_scores))
+        res["changed_semantic_enriched_fp"] += int(enr(A, False, compute_enriched_fp_only_scores) != enr(A, True, compute_enriched_fp_only_scores))
+        res["changed_probe_augmented"] += int(lcb(A, False) != lcb(A, True))
+    return res
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--output-dir", type=Path, default=Path("eval_output"))
@@ -159,6 +222,8 @@ def main() -> None:
             }
 
     out["coverage"] = coverage(dataset)
+    out["birt_shrinkage"] = birt_shrinkage(dataset)
+    out["birt_sensitivity"] = birt_sensitivity(dataset)
 
     # Stratified rows as saved (for the inventory).
     out["stratified_saved"] = rr["stratified"]

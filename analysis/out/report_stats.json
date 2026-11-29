@@ -440,6 +440,26 @@
       "7": 1
     }
   },
+  "birt_shrinkage": {
+    "PARTIALLY_PROBED": {
+      "n": 37,
+      "mean_prior_influence": 0.9578871320120839,
+      "mean_shrink_estimate": 0.02001511445246543,
+      "max_shrink_estimate": 0.0458178423309095
+    },
+    "FULLY_PROBED": {
+      "n": 30,
+      "mean_prior_influence": 0.9087780490118005,
+      "mean_shrink_estimate": 0.06018005677084418,
+      "max_shrink_estimate": 0.09060360083602971
+    }
+  },
+  "birt_sensitivity": {
+    "saved_ranks_reproduced": 35,
+    "changed_semantic_enriched": 2,
+    "changed_semantic_enriched_fp": 0,
+    "changed_probe_augmented": 5
+  },
   "stratified_saved": [
     {
       "tier": "UNTESTABLE",
