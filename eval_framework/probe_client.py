@@ -22,6 +22,9 @@ class ProbeResult:
     testability_tier: str
     probe_summary: str
     prior_influence: float
+    prior_theta: float | None = None
+    prior_sigma: float | None = None
+    scored_probes: tuple[dict, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -160,6 +163,9 @@ class ProbeClient:
                     testability_tier=item.get("testability_tier", "UNTESTABLE"),
                     probe_summary=item.get("probe_summary", ""),
                     prior_influence=float(item.get("prior_influence", 1.0)),
+                    prior_theta=(float(item["prior_theta"]) if item.get("prior_theta") is not None else None),
+                    prior_sigma=(float(item["prior_sigma"]) if item.get("prior_sigma") is not None else None),
+                    scored_probes=tuple(item.get("scored_probes") or ()),
                 )
             )
 

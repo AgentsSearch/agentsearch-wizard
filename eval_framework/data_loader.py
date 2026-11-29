@@ -48,6 +48,9 @@ def load_dataset(path: Path) -> Dataset:
                 probes_validated=int(a.get("probes_validated", 0)),
                 probes_executed=int(a.get("probes_executed", 0)),
                 error_code=a.get("error_code"),
+                prior_theta=(float(a["prior_theta"]) if a.get("prior_theta") is not None else None),
+                prior_sigma=(float(a["prior_sigma"]) if a.get("prior_sigma") is not None else None),
+                scored_probes=list(a.get("scored_probes") or []),
             )
             agents.append(agent)
 

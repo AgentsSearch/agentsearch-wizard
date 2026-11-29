@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 
 
@@ -41,6 +41,12 @@ class AgentRecord:
     probes_validated: int = 0
     probes_executed: int = 0
     error_code: str | None = None
+    # Prior before any probe and the probes kept for scoring, so calibration can
+    # compare prior and posterior on the same pairs and theta can be recomputed.
+    # None for datasets made before the probe service returned them.
+    prior_theta: float | None = None
+    prior_sigma: float | None = None
+    scored_probes: list[dict] = field(default_factory=list)
 
 
 @dataclass(frozen=True)

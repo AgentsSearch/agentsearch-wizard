@@ -113,6 +113,9 @@ class ExecutionPipeline:
                 prior_influence = pr.prior_influence
                 confidence = pr.confidence
                 probe_summary = pr.probe_summary
+                prior_theta = pr.prior_theta
+                prior_sigma = pr.prior_sigma
+                scored_probes = list(pr.scored_probes)
             elif agent_id in vector_agent_ids:
                 # Vector result but probe failed — apply defaults
                 theta = self._config.defaults.theta
@@ -121,6 +124,9 @@ class ExecutionPipeline:
                 prior_influence = self._config.defaults.prior_influence
                 confidence = 0.0
                 probe_summary = ""
+                prior_theta = None
+                prior_sigma = None
+                scored_probes = []
             else:
                 # Keyword-only result — apply defaults
                 theta = self._config.defaults.theta
@@ -129,6 +135,9 @@ class ExecutionPipeline:
                 prior_influence = self._config.defaults.prior_influence
                 confidence = 0.0
                 probe_summary = ""
+                prior_theta = None
+                prior_sigma = None
+                scored_probes = []
 
             # Extract probe execution stats
             detail = detail_map.get(agent_id)
@@ -166,6 +175,9 @@ class ExecutionPipeline:
                 "probes_validated": probes_validated,
                 "probes_executed": probes_executed,
                 "error_code": error_code,
+                "prior_theta": prior_theta,
+                "prior_sigma": prior_sigma,
+                "scored_probes": scored_probes,
             }
 
         # Step 5: Compute probe-augmented ranking
@@ -222,6 +234,9 @@ class ExecutionPipeline:
                     probes_validated=data["probes_validated"],
                     probes_executed=data["probes_executed"],
                     error_code=data["error_code"],
+                    prior_theta=data["prior_theta"],
+                    prior_sigma=data["prior_sigma"],
+                    scored_probes=data["scored_probes"],
                 )
             )
 
