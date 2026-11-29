@@ -30,6 +30,16 @@ def main() -> None:
         default=Path("eval_output"),
         help="Directory for evaluation outputs (default: eval_output).",
     )
+    parser.add_argument(
+        "--judge-model",
+        default="claude-opus-4-6",
+        help="Judge model id (default: claude-opus-4-6, the model behind the March 2026 labels).",
+    )
+    parser.add_argument(
+        "--judge-blind-to-probes",
+        action="store_true",
+        help="Hide probe outcomes from the judge and use _grade_cache_blind.json.",
+    )
     args = parser.parse_args()
 
     output_dir: Path = args.output_dir
@@ -43,7 +53,11 @@ def main() -> None:
 
     # ── Module A: Ground truth grading ───────────────────────────────
     print("Module A: Ground Truth Grading")
-    judge = GroundTruthJudge(output_dir=output_dir)
+    judge = GroundTruthJudge(
+        output_dir=output_dir,
+        model=args.judge_model,
+        blind_to_probes=args.judge_blind_to_probes,
+    )
     grades = judge.batch_grade(dataset)
     print(f"  {len(grades)} grades collected.\n")
 

@@ -39,6 +39,49 @@ Agent profile: {agent_output}
 """
 
 
+# Probe-blind variant. The prompt above shows the judge each agent's probe
+# outcomes and asks it to reward "demonstrated capability", so labels made with
+# it are not independent of the probe signal being evaluated. This variant
+# grades from the description, the tools and the query decomposition only.
+_JUDGE_PROMPT_BLIND = """\
+You are an impartial relevance judge for an AI agent search engine.
+
+A user has submitted a query and the search engine returned an agent as a candidate result. You are given the agent's profile, which may include its description, its available tools and a task decomposition of what the query requires.
+
+Your job: assess how well this agent could fulfill the user's query. Focus on CAPABILITY MATCH: does this agent have the right tools and endpoints to handle what the user is asking for?
+
+Key evaluation criteria:
+- Does the agent's toolset cover the capabilities the query requires?
+- Does the agent's domain and description align with the query's intent?
+- An agent with a generic description but relevant tools is MORE useful than an agent with a matching description but no relevant tools.
+
+Grade on this scale:
+- 0: Not relevant. The agent lacks the tools or capabilities needed for the query, or its domain is completely unrelated.
+- 1: Partially relevant. The agent has some relevant capabilities but cannot fully address the query (e.g. it covers some subtasks but not others, or its tools are only tangentially related).
+- 2: Highly relevant. The agent has the right tools to handle the query.
+
+Respond with ONLY a JSON object (no markdown fences) with these fields:
+- "grade": integer (0, 1, or 2)
+- "justification": string (1-2 sentences explaining your grade)
+- "confidence": number between 0.0 and 1.0 (your confidence in this grade)
+
+User query: {query_text}
+
+Agent profile: {agent_output}
+"""
+
+# Lines that ExecutionPipeline._build_agent_output adds from probe results.
+_PROBE_LINE_PREFIXES = ("Probe Test Results:", "Testability:", "Probes:")
+
+
+def strip_probe_results(agent_output: str) -> str:
+    """Remove probe outcome lines so the judge cannot see them."""
+    return "\n".join(
+        line for line in agent_output.splitlines()
+        if not line.lstrip().startswith(_PROBE_LINE_PREFIXES)
+    )
+
+
 class GroundTruthJudge:
     """Module A: Uses an LLM to produce relevance grades for (query, agent) pairs."""
 
@@ -46,12 +89,18 @@ class GroundTruthJudge:
         self,
         output_dir: Path,
         model: str = "claude-opus-4-6",
+        blind_to_probes: bool = False,
     ) -> None:
         self._client = anthropic.Anthropic()
         self._model = model
+        self._blind = blind_to_probes
+        self._prompt = _JUDGE_PROMPT_BLIND if blind_to_probes else _JUDGE_PROMPT
         self._output_dir = output_dir
         self._output_dir.mkdir(parents=True, exist_ok=True)
-        self._cache_path = self._output_dir / "_grade_cache.json"
+        # Separate caches: cache keys are query::agent only, so mixing the two
+        # judges in one file would silently reuse labels from the other one.
+        cache_name = "_grade_cache_blind.json" if blind_to_probes else "_grade_cache.json"
+        self._cache_path = self._output_dir / cache_name
         self._cache: dict[str, dict] = self._load_cache()
         self._lock = threading.Lock()
 
@@ -85,7 +134,11 @@ class GroundTruthJudge:
                 judge_confidence=entry["confidence"],
             )
 
+        if self._blind:
+            agent_output = strip_probe_results(agent_output)
         result = self._call_judge(query_text, agent_output)
+        # Record which judge made the label, for reproducibility.
+        result = {**result, "model": self._model, "blind_to_probes": self._blind}
 
         with self._lock:
             self._cache[cache_key] = result
@@ -143,7 +196,7 @@ class GroundTruthJudge:
 
     def _call_judge(self, query_text: str, agent_output: str) -> dict:
         """Send the judge prompt to the API and parse the JSON response."""
-        prompt = _JUDGE_PROMPT.format(
+        prompt = self._prompt.format(
             query_text=query_text,
             agent_output=agent_output,
         )
