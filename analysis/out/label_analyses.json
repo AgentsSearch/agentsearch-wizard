@@ -112,5 +112,21 @@
   "wins": 6,
   "losses": 17,
   "binomial_p": 0.03468966484069824
+ },
+ "bm25_rerank_pool": {
+  "ndcg5": 0.8790764362914566,
+  "minus_semantic_ci95": [
+   0.06076747228825357,
+   0.19854370556565434
+  ],
+  "p_sign_flip": 0.001025,
+  "mean_keyword_only_in_top5": 2.4857142857142858,
+  "minus_semantic_mean": 0.1296063451398677,
+  "wins_losses_ties": [
+   23,
+   7,
+   5
+  ],
+  "agents_missing_from_corpus": 0
  }
 }

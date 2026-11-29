@@ -181,6 +181,59 @@ def main() -> None:
     out["power"] = {"paired_sd_enr_sem": sd, "min_detectable_effect_80pct": mde}
     out["probe_sign_test"] = {"wins": w, "losses": l, "binomial_p": float(stats.binomtest(w, w + l, 0.5).pvalue)}
 
+    # 9. A real BM25 baseline: rerank each query's pool by BM25 over the corpus text.
+    # Text = name, description and tool names with descriptions. IDF over all 121 agents.
+    import math
+    import re
+    corpus = json.loads((ROOT / "mcp_ai_agents.json").read_text())
+    def text(rec):
+        tools = " ".join(f"{t.get('name', '')} {t.get('description', '')}" for t in (rec.get("tools") or []) if isinstance(t, dict))
+        return f"{rec.get('name', '')} {rec.get('description', '')} {tools}"
+    tok = lambda t: re.findall(r"[a-z0-9]+", t.lower())
+    docs = {r["agent_id"]: tok(text(r)) for r in corpus}
+    N = len(docs)
+    avgdl = sum(len(d) for d in docs.values()) / N
+    df = {}
+    for d in docs.values():
+        for w in set(d):
+            df[w] = df.get(w, 0) + 1
+    def bm25(query, aid, k1=1.5, b=0.75):
+        d = docs[aid]
+        tf = {}
+        for w in d:
+            tf[w] = tf.get(w, 0) + 1
+        score = 0.0
+        for w in set(tok(query)):
+            if w in tf:
+                idf = math.log(1 + (N - df[w] + 0.5) / (df[w] + 0.5))
+                score += idf * tf[w] * (k1 + 1) / (tf[w] + k1 * (1 - b + b * len(d) / avgdl))
+        return score
+    bm, sem_pool = [], []
+    for q in ds.queries:
+        ids = [a.agent_id for a in sorted(q.agents, key=lambda a: -bm25(q.query_text, a.agent_id))]
+        bm.append(ndcg5(q, ids))
+        sem_pool.append(ndcg5(q, order(q, "semantic")))
+    d = np.array(bm) - np.array(sem_pool)
+    rng_b = np.random.default_rng(0)
+    idx = rng_b.integers(0, len(d), size=(10_000, len(d)))
+    lo, hi = np.percentile(d[idx].mean(axis=1), [2.5, 97.5])
+    nz = d[d != 0]
+    signs = rng_b.choice([1, -1], size=(200_000, len(nz)))
+    p_flip = float((np.abs(signs @ nz) >= abs(nz.sum()) - 1e-12).mean())
+    in_top5_kw = []
+    for q in ds.queries:
+        ids = [a.agent_id for a in sorted(q.agents, key=lambda a: -bm25(q.query_text, a.agent_id))][:5]
+        in_top5_kw.append(sum(1 for a in q.agents if a.agent_id in ids and a.semantic_score == 0.0))
+    out["bm25_rerank_pool"] = {
+        "ndcg5": float(np.mean(bm)),
+        "minus_semantic_ci95": [float(lo), float(hi)],
+        "p_sign_flip": p_flip,
+        "mean_keyword_only_in_top5": float(np.mean(in_top5_kw)),
+        "minus_semantic_mean": float(d.mean()),
+        "wins_losses_ties": [int((d > 0).sum()), int((d < 0).sum()), int((d == 0).sum())],
+        "agents_missing_from_corpus": sum(1 for q in ds.queries for a in q.agents if a.agent_id not in docs),
+    }
+
     (HERE / "out" / "label_analyses.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

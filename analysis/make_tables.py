@@ -210,6 +210,14 @@ def macros(stats: dict, rr: dict) -> str:
         m["FPGroups"], m["FPSingletons"] = fg["n_groups"], fg["singletons"]
         m["FPDeciding"] = len(fg["queries_where_enriched_differs"])
         m["MDE"] = f"{la['power']['min_detectable_effect_80pct']:.3f}"
+        b25 = la["bm25_rerank_pool"]
+        m["BMNDCG"] = f"{b25['ndcg5']:.3f}"
+        m["BMMinusSem"] = f"{b25['minus_semantic_mean']:+.3f}"
+        m["BMLo"] = f"{b25['minus_semantic_ci95'][0]:+.3f}"
+        m["BMHi"] = f"{b25['minus_semantic_ci95'][1]:+.3f}"
+        m["BMW"], m["BML"], m["BMT"] = b25["wins_losses_ties"]
+        m["BMP"] = f"{b25['p_sign_flip']:.4f}" if b25["p_sign_flip"] >= 0.0001 else "< 0.0001"
+        m["BMKwTop"] = f"{b25['mean_keyword_only_in_top5']:.1f}"
         st = la["probe_sign_test"]
         m["ProbeBinomP"] = f"{st['binomial_p']:.3f}"
     lines = [HEADER] + [f"\\newcommand{{\\{k}}}{{{signed(v)}}}" for k, v in m.items()]
