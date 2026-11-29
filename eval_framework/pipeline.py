@@ -1,6 +1,7 @@
 """Execution pipeline: search, probe, rank, assemble Dataset."""
 from __future__ import annotations
 
+import dataclasses
 import logging
 
 from eval_framework.config import PipelineConfig
@@ -72,10 +73,12 @@ class ExecutionPipeline:
         overlap = {r.agent_id for r in vector_results} & {r.agent_id for r in keyword_results}
         print(f"    Search: vector={len(vector_results)}, keyword={len(keyword_results)}, overlap={len(overlap)}, merged={len(merged)}")
 
-        # Step 3: Probe vector-retrieved agents
+        # Step 3: Probe the selected candidates (see ProbeConfig.probe_top_n)
         vector_agent_ids = {r.agent_id for r in vector_results}
-        print(f"    Probing {len(vector_results)} vector candidates...")
-        probe_response = self._probe_agents(task.query, vector_results)
+        to_probe = self._select_probe_candidates(vector_results, keyword_results)
+        n_kw = sum(1 for c in to_probe if c.agent_id not in vector_agent_ids)
+        print(f"    Probing {len(to_probe)} candidates ({n_kw} keyword-only)...")
+        probe_response = self._probe_agents(task.query, to_probe)
 
         # Extract probe data
         probe_map: dict[str, ProbeResult] = {}
@@ -354,16 +357,41 @@ class ExecutionPipeline:
 
         return merged
 
+    def _select_probe_candidates(
+        self,
+        vector_results: list[SearchResult],
+        keyword_results: list[SearchResult],
+    ) -> list[SearchResult]:
+        """Candidates to send to the probe service.
+
+        probe_top_n = n: the top n vector results (March: all 5 of them).
+        probe_top_n = None: every vector result, then every keyword-only
+        result. Keyword-only results are sent with score 0.0, the semantic
+        score the dataset records for them, because the keyword score is a
+        match count, not a similarity in [0, 1].
+        """
+        top_n = self._config.probe.probe_top_n
+        if top_n is not None:
+            return list(vector_results[:top_n])
+        seen = {r.agent_id for r in vector_results}
+        keyword_only = []
+        for r in keyword_results:
+            if r.agent_id in seen:
+                continue
+            seen.add(r.agent_id)
+            keyword_only.append(dataclasses.replace(r, score=0.0))
+        return list(vector_results) + keyword_only
+
     def _probe_agents(
         self,
         query: str,
-        vector_results: list[SearchResult],
+        candidates: list[SearchResult],
     ) -> ProbeResponse | None:
-        """Probe vector-retrieved agents. Returns full ProbeResponse or None."""
-        if not vector_results:
+        """Probe the given candidates. Returns full ProbeResponse or None."""
+        if not candidates:
             return None
 
-        return self._probe.probe(query, vector_results)
+        return self._probe.probe(query, candidates)
 
     def close(self) -> None:
         self._search.close()

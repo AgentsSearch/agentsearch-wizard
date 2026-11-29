@@ -12,6 +12,7 @@ class SearchConfig:
     base_url: str
     timeout: int
     retries: int
+    limit: int = 5  # results per search (vector and keyword); 5 in March
 
 
 @dataclass(frozen=True)
@@ -19,6 +20,16 @@ class ProbeConfig:
     base_url: str
     timeout: int
     retries: int
+    # Which candidates to probe. None: every candidate in the merged pool,
+    # keyword-only results included. n: the top n vector results only. The
+    # March runs probed the vector results only, which were the top 5.
+    probe_top_n: int | None = None
+    # Probe-service preset: "march" or "full_coverage". None: service default.
+    preset: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.probe_top_n is not None and self.probe_top_n < 1:
+            raise ValueError(f"probe_top_n must be None or >= 1, got {self.probe_top_n}")
 
 
 @dataclass(frozen=True)

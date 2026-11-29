@@ -1,0 +1,26 @@
+# The settings behind the March 2026 runs. Use this file to reproduce them.
+search:
+  base_url: "http://localhost:8000"
+  timeout: 30
+  retries: 3
+  limit: 5
+
+probe:
+  base_url: "http://localhost:8002"
+  timeout: 120
+  retries: 2
+  probe_top_n: 5         # the vector results only, as in March
+  preset: march          # binary probe scores, no fallback probes
+
+ranking:
+  k: 1.0
+  untestable_ceiling: 0.3
+  enrichment_alpha: 0.3
+
+defaults:
+  theta: 0.1
+  sigma: 0.5
+  testability_tier: "UNTESTABLE"
+  prior_influence: 1.0
+
+missing_rank: 6

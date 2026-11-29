@@ -35,6 +35,8 @@ python run_pipeline.py evaluation_tasks.json --config config/default.yaml --outp
 agentsearch-pipeline evaluation_tasks.json
 ```
 
+`config/default.yaml` probes every candidate with the probe service's `full_coverage` preset. To reproduce the March 2026 runs, pass `--config config/march.yaml`: it probes only the top 5 vector results with the `march` preset.
+
 Orchestrates: vector/keyword search -> probe -> rank -> assemble dataset -> evaluate.
 
 ## Architecture
@@ -115,11 +117,14 @@ search:
   base_url: "http://localhost:8000"
   timeout: 30
   retries: 3
+  limit: 5                  # results per search
 
 probe:
   base_url: "http://localhost:8002"
   timeout: 120
   retries: 2
+  probe_top_n: null         # null: every candidate; n: top n vector results (March: 5)
+  preset: full_coverage     # probe-service preset; March: "march"
 
 ranking:
   k: 1.0                    # LCB confidence multiplier

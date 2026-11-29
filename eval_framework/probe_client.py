@@ -65,18 +65,24 @@ class ProbeClient:
         )
 
     def probe(self, query: str, candidates: list[SearchResult]) -> ProbeResponse | None:
-        """POST /probe with query and candidate agents from vector search."""
+        """POST /probe with the query and the candidates to probe."""
         payload = {
             "query": query,
             "candidates": [
                 self._build_candidate(c) for c in candidates
             ],
         }
+        if self._config.preset is not None:
+            payload["preset"] = self._config.preset
 
         last_err: Exception | None = None
         for attempt in range(self._config.retries):
             try:
                 resp = self._client.post("/probe", json=payload)
+                if resp.status_code == 503 and "Preset" in resp.text:
+                    # A missing preset will not appear on retry. Stop the run
+                    # rather than fill the dataset with unprobed defaults.
+                    raise RuntimeError(f"Probe service cannot run this preset: {resp.text}")
                 resp.raise_for_status()
                 return self._parse_response(resp.json())
             except (httpx.HTTPError, KeyError, TypeError) as exc:

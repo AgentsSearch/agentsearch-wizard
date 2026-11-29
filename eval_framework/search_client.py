@@ -55,7 +55,7 @@ class SearchClient:
         last_err: Exception | None = None
         for attempt in range(self._config.retries):
             try:
-                resp = self._client.post(endpoint, json={"query": query, "limit": 5})
+                resp = self._client.post(endpoint, json={"query": query, "limit": self._config.limit})
                 resp.raise_for_status()
                 return self._parse_results(resp.json())
             except (httpx.HTTPError, KeyError, TypeError) as exc:
