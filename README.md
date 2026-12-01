@@ -1,5 +1,9 @@
 # AgentSearch Eval
 
+## arXiv paper
+
+The experiments behind the paper "Towards an Agent Search Engine: Ranking Agents by Running Them" live in [`full_run/`](full_run/README.md), with the code, the data and instructions for recomputing every number without model calls. The rest of this repository is the evaluation framework from the March 2026 report.
+
 Evaluation framework for measuring how well an AI agent search engine ranks agents for user queries. Uses an LLM-as-judge approach (Claude via Anthropic API) to produce relevance grades, then computes ranking quality metrics and calibration statistics.
 
 ## Setup
