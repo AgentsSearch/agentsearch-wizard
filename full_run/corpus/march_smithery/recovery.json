@@ -1,0 +1,481 @@
+[
+ {
+  "march_name": "Linkup",
+  "smithery_qualified_name": "LinkupPlatform/linkup-mcp-server",
+  "auth_tier_march": "required",
+  "march_remote": [
+   "https://linkup-mcp-server--linkupplatform.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "ai.smithery/LinkupPlatform-linkup-mcp-server",
+    "why": "repository url matches owner/name",
+    "repository": "https://github.com/LinkupPlatform/linkup-mcp-server",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": false,
+    "pick_package": null,
+    "shutdown_remotes": [
+     "https://server.smithery.ai/@LinkupPlatform/linkup-mcp-server/mcp"
+    ]
+   }
+  ],
+  "route_a": null,
+  "github_repos": [
+   "https://github.com/LinkupPlatform/linkup-mcp-server"
+  ],
+  "route_b": {
+   "runtime": "npm",
+   "identifier": "linkup-mcp-server",
+   "version": "3.4.0",
+   "env": {},
+   "args": [],
+   "from": "package.json in LinkupPlatform/linkup-mcp-server"
+  },
+  "route_b_note": "March config marks an upstream key as required; run without it, so failure is expected"
+ },
+ {
+  "march_name": "Exa Search",
+  "smithery_qualified_name": "exa",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://exa.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "ai.exa/exa",
+    "why": "vendor namespace matches single-word Smithery name",
+    "repository": "https://github.com/exa-labs/exa-mcp-server",
+    "remote_open": true,
+    "pick_remote": {
+     "transport": "streamable-http",
+     "url": "https://mcp.exa.ai/mcp"
+    },
+    "stdio_keyless": false,
+    "pick_package": null,
+    "shutdown_remotes": []
+   }
+  ],
+  "route_a": {
+   "transport": "streamable-http",
+   "url": "https://mcp.exa.ai/mcp",
+   "from": "ai.exa/exa"
+  },
+  "github_repos": [
+   "https://github.com/exa-labs/exa-mcp-server"
+  ],
+  "route_b": {
+   "runtime": "npm",
+   "identifier": "exa-mcp-server",
+   "version": "3.5.1",
+   "env": {},
+   "args": [],
+   "from": "package.json in exa-labs/exa-mcp-server"
+  }
+ },
+ {
+  "march_name": "Brave Search",
+  "smithery_qualified_name": "brave",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://brave.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "ai.smithery/brave",
+    "why": "registry name matches ai.smithery/name",
+    "repository": "https://github.com/brave/brave-search-mcp-server",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": false,
+    "pick_package": null,
+    "shutdown_remotes": [
+     "https://server.smithery.ai/brave/mcp"
+    ]
+   },
+   {
+    "registry_name": "io.github.brave/brave-search-mcp-server",
+    "why": "vendor namespace matches single-word Smithery name",
+    "repository": "https://github.com/brave/brave-search-mcp-server",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": false,
+    "pick_package": null,
+    "shutdown_remotes": []
+   }
+  ],
+  "route_a": null,
+  "github_repos": [
+   "https://github.com/brave/brave-search-mcp-server"
+  ],
+  "route_b": {
+   "runtime": "npm",
+   "identifier": "@brave/brave-search-mcp-server",
+   "version": "2.2.0",
+   "env": {},
+   "args": [],
+   "from": "package.json in brave/brave-search-mcp-server"
+  }
+ },
+ {
+  "march_name": "Exa Websets",
+  "smithery_qualified_name": "exa-labs/websets-mcp-server",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://websets-mcp-server--exa-labs.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "NPM Sentinel MCP",
+  "smithery_qualified_name": "Nekzus/npm-sentinel-mcp",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://npm-sentinel-mcp--nekzus.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "ai.smithery/Nekzus-npm-sentinel-mcp",
+    "why": "repository url matches owner/name",
+    "repository": "https://github.com/Nekzus/npm-sentinel-mcp",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": false,
+    "pick_package": null,
+    "shutdown_remotes": [
+     "https://server.smithery.ai/@Nekzus/npm-sentinel-mcp/mcp"
+    ]
+   },
+   {
+    "registry_name": "io.github.Nekzus/npm-sentinel-mcp",
+    "why": "repository url matches owner/name",
+    "repository": "https://github.com/Nekzus/npm-sentinel-mcp",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": true,
+    "pick_package": {
+     "runtime": "npm",
+     "identifier": "@nekzus/mcp-server",
+     "version": "1.26.1",
+     "env": {},
+     "args": [],
+     "blockers": []
+    },
+    "shutdown_remotes": []
+   }
+  ],
+  "route_a": null,
+  "route_b": {
+   "runtime": "npm",
+   "identifier": "@nekzus/mcp-server",
+   "version": "1.26.1",
+   "env": {},
+   "args": [],
+   "blockers": [],
+   "from": "registry package of io.github.Nekzus/npm-sentinel-mcp"
+  }
+ },
+ {
+  "march_name": "Perplexity",
+  "smithery_qualified_name": "arjunkmrm/perplexity-search",
+  "auth_tier_march": "required",
+  "march_remote": [
+   "https://perplexity-search--arjunkmrm.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "ai.smithery/arjunkmrm-perplexity-search",
+    "why": "repository url matches owner/name",
+    "repository": "https://github.com/arjunkmrm/perplexity-search",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": false,
+    "pick_package": null,
+    "shutdown_remotes": [
+     "https://server.smithery.ai/@arjunkmrm/perplexity-search/mcp"
+    ]
+   }
+  ],
+  "route_a": null,
+  "github_repos": [
+   "https://github.com/arjunkmrm/perplexity-search"
+  ],
+  "route_b": null
+ },
+ {
+  "march_name": "Lotus Wisdom",
+  "smithery_qualified_name": "linxule/lotus-wisdom-mcp",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://lotus-wisdom-mcp--linxule.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "io.github.linxule/lotus-wisdom",
+    "why": "repository url matches owner/name",
+    "repository": "https://github.com/linxule/lotus-wisdom-mcp",
+    "remote_open": true,
+    "pick_remote": {
+     "transport": "streamable-http",
+     "url": "https://lotus-wisdom-mcp.linxule.workers.dev/mcp"
+    },
+    "stdio_keyless": true,
+    "pick_package": {
+     "runtime": "npm",
+     "identifier": "lotus-wisdom-mcp",
+     "version": "0.10.0",
+     "env": {},
+     "args": [],
+     "blockers": []
+    },
+    "shutdown_remotes": []
+   }
+  ],
+  "route_a": {
+   "transport": "streamable-http",
+   "url": "https://lotus-wisdom-mcp.linxule.workers.dev/mcp",
+   "from": "io.github.linxule/lotus-wisdom"
+  },
+  "route_b": {
+   "runtime": "npm",
+   "identifier": "lotus-wisdom-mcp",
+   "version": "0.10.0",
+   "env": {},
+   "args": [],
+   "blockers": [],
+   "from": "registry package of io.github.linxule/lotus-wisdom"
+  }
+ },
+ {
+  "march_name": "Technical Analysis",
+  "smithery_qualified_name": "ta-mcp/technical-analysis-mcp",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://technical-analysis-mcp--ta-mcp.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Greeting & Utilities",
+  "smithery_qualified_name": "devbrother2024/my-mcp-server-250925",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://my-mcp-server-250925--devbrother2024.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Next.js Tailwind Assistant",
+  "smithery_qualified_name": "CaullenOmdahl/nextjs-react-tailwind-assistant",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://nextjs-react-tailwind-assistant--caullenomdahl.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Kyrgyz News",
+  "smithery_qualified_name": "fuddyduddy/kyrgyz-news-mcp",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://kyrgyz-news-mcp--fuddyduddy.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "ai-marketing-agent",
+  "smithery_qualified_name": "enji/ai-marketing-agent",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://ai-marketing-agent--enji.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "ArXiv Scout",
+  "smithery_qualified_name": "shawnnygoh/arxiv-scout",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://arxiv-scout--shawnnygoh.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Cloudflare Docs",
+  "smithery_qualified_name": "chuhuoyuan/cloudflare",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://cloudflare--chuhuoyuan.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "SuperColony",
+  "smithery_qualified_name": "supercolony/supercolony-mcp",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://supercolony-mcp--supercolony.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "SpecLock - AI Constraint Engine",
+  "smithery_qualified_name": "sgroy10/speclock",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://speclock--sgroy10.run.tools"
+  ],
+  "registry_candidates": [
+   {
+    "registry_name": "io.github.sgroy10/speclock",
+    "why": "repository url matches owner/name",
+    "repository": "https://github.com/sgroy10/speclock",
+    "remote_open": false,
+    "pick_remote": null,
+    "stdio_keyless": true,
+    "pick_package": {
+     "runtime": "npm",
+     "identifier": "speclock",
+     "version": "5.5.3",
+     "env": {},
+     "args": [],
+     "blockers": []
+    },
+    "shutdown_remotes": []
+   }
+  ],
+  "route_a": null,
+  "route_b": {
+   "runtime": "npm",
+   "identifier": "speclock",
+   "version": "5.5.3",
+   "env": {},
+   "args": [],
+   "blockers": [],
+   "from": "registry package of io.github.sgroy10/speclock"
+  }
+ },
+ {
+  "march_name": "Stock Catalyst",
+  "smithery_qualified_name": "wtf-just-happened/stock-moves-explained",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://stock-moves-explained--wtf-just-happened.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Vibe Marketing MCP (HyperFeed.ai)",
+  "smithery_qualified_name": "synthetic-ci/vibe-marketing",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://vibe-marketing--synthetic-ci.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "discource-mcp-tools",
+  "smithery_qualified_name": "king-of-the-grackles/discourse-forum-mcp",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://discourse-forum-mcp--king-of-the-grackles.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Competitive Analysis",
+  "smithery_qualified_name": "janwilmake/competitive-analysis-demo",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://competitive-analysis-demo--janwilmake.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Pflow",
+  "smithery_qualified_name": "stackdump/pflow-pilot",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://pflow-pilot--stackdump.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Inkeep Zod v4",
+  "smithery_qualified_name": "kongyo2/zod",
+  "auth_tier_march": "none",
+  "march_remote": [
+   "https://zod--kongyo2.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "mcp-runware",
+  "smithery_qualified_name": "elijahdev0/mcp-runware",
+  "auth_tier_march": "required",
+  "march_remote": [
+   "https://mcp-runware--elijahdev0.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ },
+ {
+  "march_name": "Google Calendar and Meet",
+  "smithery_qualified_name": "INSIDE-HAIR/mcp-google-meet-and-calendar",
+  "auth_tier_march": "optional",
+  "march_remote": [
+   "https://mcp-google-meet-and-calendar--inside-hair.run.tools"
+  ],
+  "registry_candidates": [],
+  "route_a": null,
+  "github_repos": [],
+  "route_b": null
+ }
+]

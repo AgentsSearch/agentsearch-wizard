@@ -1,0 +1,62 @@
+{
+ "raw_entries": 301547,
+ "latest_active_servers": 76115,
+ "namespaces": 46542,
+ "top_namespaces": [
+  [
+   "io.github.mrfentmen",
+   4295
+  ],
+  [
+   "io.github.sadri-dridi",
+   2366
+  ],
+  [
+   "io.github.pipeworx-io",
+   1936
+  ],
+  [
+   "io.usefulapi",
+   1506
+  ],
+  [
+   "io.github.mcp-dir",
+   1120
+  ],
+  [
+   "io.github.CloudCorpRecords",
+   607
+  ],
+  [
+   "dev.cotlet",
+   493
+  ],
+  [
+   "io.github.theluckystrike",
+   429
+  ],
+  [
+   "io.github.Evozim",
+   375
+  ],
+  [
+   "ai.smithery",
+   213
+  ]
+ ],
+ "with_github_repo": 47772,
+ "with_any_package": 28525,
+ "with_any_remote": 51936,
+ "frame_stdio_keyless": 21298,
+ "frame_stdio_keyless_by_runtime": {
+  "npm": 16142,
+  "pypi": 4526,
+  "oci": 630
+ },
+ "frame_remote_open": 46970,
+ "provider_shutdown_remote_only": 217,
+ "provider_shutdown_any_remote": 218,
+ "provider_shutdown_not_self_hostable": 217,
+ "frame_either": 64578,
+ "frame_neither": 11537
+}

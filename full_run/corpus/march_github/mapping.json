@@ -1,0 +1,2234 @@
+[
+ {
+  "name": "ai.preclick/preclick-mcp",
+  "repo": "cybrlab-ai/preclick-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://preclick.ai/mcp",
+    "headers": [
+     {
+      "description": "Optional for hosted trial access (up to 100 requests/day). Required for higher limits.",
+      "isSecret": true,
+      "placeholder": "<your-api-key>",
+      "name": "X-API-Key"
+     }
+    ]
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   "CHANGELOG.md",
+   "LICENSE",
+   "README.md",
+   "docs",
+   "server.json",
+   "skills"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "ai.unulu/unulu",
+  "repo": "unulu-ai/unulu",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.unulu.ai"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".idea",
+   "LICENSE",
+   "README.md",
+   "SKILL.md"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "ai.urlcheck/urlcheck-mcp",
+  "repo": "cybrlab-ai/urlcheck-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://urlcheck.ai/mcp",
+    "headers": [
+     {
+      "description": "Optional for hosted trial access (up to 100 requests/day). Required for higher limits.",
+      "isSecret": true,
+      "placeholder": "<your-api-key>",
+      "name": "X-API-Key"
+     }
+    ]
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   "CHANGELOG.md",
+   "LICENSE",
+   "README.md",
+   "docs",
+   "server.json",
+   "skills"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "app.flaim/mcp",
+  "repo": "jdguggs10/flaim",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.flaim.app/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "app.himalayas/mcp",
+  "repo": "Himalayas-App/himalayas-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.himalayas.app/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   "LICENSE",
+   "README.md",
+   "assets",
+   "llms-install.md",
+   "server.json",
+   "skills"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "com.apple-rag/mcp-server",
+  "repo": "BingoWon/apple-rag-mcp",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.apple-rag.com",
+    "headers": [
+     {
+      "description": "MCP Token for authentication (optional - free tier available without token)",
+      "isSecret": true,
+      "name": "Authorization"
+     }
+    ]
+   }
+  ],
+  "npm_name": "apple-rag-mcp",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "com.compoid/mcp-server",
+  "repo": "compoid/compoid-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 200,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcpv.compoid.com/mcp",
+    "headers": [
+     {
+      "value": "{api_key}",
+      "name": "X-Compoid-Repo-Key"
+     }
+    ],
+    "variables": {
+     "api_key": {
+      "description": "Your-Compoid-API-Key",
+      "isSecret": true
+     }
+    }
+   }
+  ],
+  "py_name": "compoid-mcp",
+  "py_scripts": [
+   "compoid-mcp"
+  ],
+  "py_uses_mcp": true,
+  "py_published": true,
+  "py_latest": "0.1.7",
+  "selfhost": {
+   "runtime": "pypi",
+   "identifier": "compoid-mcp",
+   "version": "0.1.7"
+  }
+ },
+ {
+  "name": "com.cloudflare.mcp/mcp",
+  "repo": "cloudflare/mcp-server-cloudflare",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://docs.mcp.cloudflare.com/mcp"
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://observability.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://bindings.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://builds.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://radar.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://containers.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://browser.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://logs.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://ai-gateway.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://autorag.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://auditlogs.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://dns-analytics.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://dex.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://casb.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://graphql.mcp.cloudflare.com/mcp",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://docs.mcp.cloudflare.com/sse"
+   },
+   {
+    "type": "sse",
+    "url": "https://observability.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://bindings.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://builds.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://radar.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://containers.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://browser.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://logs.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://ai-gateway.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://autorag.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://auditlogs.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://dns-analytics.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://dex.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://casb.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   },
+   {
+    "type": "sse",
+    "url": "https://graphql.mcp.cloudflare.com/sse",
+    "headers": [
+     {
+      "description": "Optional Cloudflare API key for authentication if not using OAuth. Can use User or Account owned tokens as a Bearer token.",
+      "isSecret": true,
+      "name": "Authentication"
+     }
+    ]
+   }
+  ],
+  "npm_name": "@cloudflare/mcp-server-cloudflare",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "com.devcycle/mcp",
+  "repo": "DevCycleHQ/cli",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.devcycle.com/mcp"
+   },
+   {
+    "type": "sse",
+    "url": "https://mcp.devcycle.com/sse"
+   }
+  ],
+  "npm_name": "@devcycle/cli",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": false,
+  "npm_workspaces": true,
+  "npm_published": true,
+  "npm_latest": "6.6.2",
+  "selfhost": {
+   "runtime": "npm",
+   "identifier": "@devcycle/cli",
+   "version": "6.6.2"
+  }
+ },
+ {
+  "name": "com.emergentphysicslab/waveguard",
+  "repo": "gpartin/LFMAnomalyDetection",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://gpartin--waveguard-api-fastapi-app.modal.run/v2/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "com.traderhc/agenthc",
+  "repo": "traderhc123/main",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.traderhc.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.365xbusiness/vigo-mcp",
+  "repo": "OrphicOne-Platform/vigo-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://lsoatzzwpltpydwyfqqv.supabase.co/functions/v1/vigo-mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".env.example",
+   ".github",
+   ".gitignore",
+   ".mcp",
+   "LICENSE",
+   "README.md",
+   "auto_collect_upload.py",
+   "eval_questions.json",
+   "server.json"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.BalajSaleem/criterion",
+  "repo": "BalajSaleem/criterion",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://criterion.life/api/mcp"
+   }
+  ],
+  "npm_name": "criterion",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.github.Damien829/aipaygen",
+  "repo": "Damien829/aipaygen",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.aipaygen.com/mcp",
+    "headers": [
+     {
+      "description": "API key for unlimited access (Bearer apk_xxx). Optional \u2014 10 free calls/day without key.",
+      "isSecret": true,
+      "name": "Authorization"
+     }
+    ]
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   ".gitignore",
+   "LICENSE",
+   "README.md",
+   "glama.json",
+   "npm",
+   "python",
+   "roblox",
+   "server.json"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.Deesmo/arch-tools-mcp",
+  "repo": "Deesmo/Arch-AI-Tools",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 200
+  },
+  "remotes": [
+   {
+    "type": "sse",
+    "url": "https://arch-tools-mcp.onrender.com/sse"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   ".gitignore",
+   ".node-version",
+   ".nvmrc",
+   "ADD_TO_INDEX.md",
+   "AGENTS.md",
+   "CHANGELOG.md",
+   "DEPLOYMENT_CHECKLIST.md",
+   "README.md",
+   "SECURITY.md",
+   "api",
+   "examples",
+   "glama.json",
+   "main",
+   "mcp",
+   "migrate-startup.js",
+   "render.yaml",
+   "scripts",
+   "sdk",
+   "server.json",
+   "smithery.yaml",
+   "web"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.Hovsteder/powersun-tron-mcp",
+  "repo": "Hovsteder/powersun-tron-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 200
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://powersun.vip/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root",
+   "has a root Dockerfile (buildable from source later)"
+  ],
+  "root_listing": [
+   "Dockerfile",
+   "LICENSE",
+   "README.md",
+   "glama.json",
+   "proxy.mjs",
+   "server.json",
+   "smithery.yaml"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.Kibetho/saasforit",
+  "repo": "Kibetho/win95-saas-finder",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://fuechvghummojkgliyha.supabase.co/functions/v1/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.Kujirafu/agentlore",
+  "repo": "Kujirafu/agentlore",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://agentlore.vercel.app/api/mcp/stream",
+    "headers": [
+     {
+      "description": "Bearer token for full access (Bearer aglo_sk_...). Optional \u2014 unauthenticated users get limited results.",
+      "isSecret": true,
+      "name": "Authorization"
+     }
+    ]
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.MagneticDogSon/fixflow",
+  "repo": "MagneticDogSon/fixflow-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://fixflow-mcp.onrender.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.PayRam/payram-helper-mcp",
+  "repo": "PayRam/payram-helper-mcp-server",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.payram.com/mcp"
+   },
+   {
+    "type": "sse",
+    "url": "https://mcp.payram.com/mcp/sse"
+   }
+  ],
+  "npm_name": "payram-mcp-server",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.github.Pink707Legendary/stock-moves-explained",
+  "repo": "justhappened-corp/stock-moves-explained",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.justhappened.wtf/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".gitignore",
+   "LICENSE",
+   "README.md",
+   "glama.json",
+   "mcp-publisher",
+   "server.json"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.Shree-git/sendit",
+  "repo": "Shree-git/sendit",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://sendit.infiniteappsai.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.Vonage/vonage-documentation-mcp",
+  "repo": "Vonage/vonage-mcp-server-documentation",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://documentation-mcp.vonage.dev/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   "CODE_OF_CONDUCT.md",
+   "CONTRIBUTING.md",
+   "LICENSE.txt",
+   "README.md",
+   "server.json"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.WattCoin-Org/wattcoin-mcp-server",
+  "repo": "WattCoin-Org/wattcoin",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://wattcoin-mcp-server.wattcoin.workers.dev/mcp"
+   },
+   {
+    "type": "sse",
+    "url": "https://wattcoin-mcp-server.wattcoin.workers.dev/sse"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "README.md",
+   "WHITEPAPER.md",
+   "docs",
+   "research",
+   "skills",
+   "swarmstudio",
+   "wattbot",
+   "wattnode"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.artvepa80/hefestoai",
+  "repo": "artvepa80/Agents-Hefesto",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 200,
+   "Dockerfile": 200,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://hefestoai.narapallc.com/api/mcp-protocol"
+   }
+  ],
+  "py_name": "hefesto-ai",
+  "py_scripts": [
+   "hefesto",
+   "hefesto-mcp"
+  ],
+  "py_uses_mcp": false,
+  "py_published": true,
+  "py_latest": "4.22.0",
+  "selfhost": null,
+  "why_not": [
+   "PyPI package does not depend on mcp",
+   "has a root Dockerfile (buildable from source later)"
+  ]
+ },
+ {
+  "name": "io.github.augiemazza/varrd",
+  "repo": "augiemazza/varrd",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 200,
+   "Dockerfile": 200,
+   "smithery.yaml": 200
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://app.varrd.com/mcp"
+   }
+  ],
+  "py_name": "varrd",
+  "py_scripts": [
+   "varrd"
+  ],
+  "py_uses_mcp": false,
+  "py_published": true,
+  "py_latest": "0.4.3",
+  "selfhost": null,
+  "why_not": [
+   "PyPI package does not depend on mcp",
+   "has a root Dockerfile (buildable from source later)"
+  ]
+ },
+ {
+  "name": "io.github.carsxe/carsxe-mcp",
+  "repo": "carsxe/carsxe-mcp-server",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.carsxe.com/mcp"
+   }
+  ],
+  "npm_name": "carsxe-mcp-server",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package",
+   "has a root Dockerfile (buildable from source later)"
+  ]
+ },
+ {
+  "name": "io.github.causehacker/quicksign",
+  "repo": "causehacker/QuickSign",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://quicksign.pro/api/mcp/sse"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.codex-curator/studiomcphub",
+  "repo": "codex-curator/studiomcphub",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 200
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://studiomcphub.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root",
+   "has a root Dockerfile (buildable from source later)"
+  ],
+  "root_listing": [
+   ".firebaserc",
+   ".gitignore",
+   "CLAUDE.md",
+   "Dockerfile",
+   "LICENSE",
+   "README.md",
+   "SECURITY.md",
+   "contracts",
+   "deploy.sh",
+   "docs",
+   "firebase.json",
+   "firestore.indexes.json",
+   "firestore.rules",
+   "glama.json",
+   "requirements.txt",
+   "server.json",
+   "site",
+   "smithery.yaml",
+   "src",
+   "studio",
+   "tests"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.codex-curator/intelligence-aeternum-mcp",
+  "repo": "codex-curator/intelligence-aeternum-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://data-portal-172867820131.us-west1.run.app/mcp"
+   },
+   {
+    "type": "streamable-http",
+    "url": "https://fluora-mcp-172867820131.us-west1.run.app/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".gitignore",
+   "LICENSE",
+   "README.md",
+   "SECURITY.md",
+   "data-portal",
+   "fluora-mcp",
+   "glama.json",
+   "server.json"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.craigmbrown/blindoracle",
+  "repo": "craigmbrown/blindoracle-docs",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://craigmbrown.com/api/v2/"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".gitignore",
+   "20260224-commitment-scheme-whitepaper.html",
+   "20260224-srvl-whitepaper.html",
+   "20260224-srvl-whitepaper.md",
+   "20260303-agent-trust-nostr-proofs.html",
+   "AGENT-QUICKSTART.md",
+   "CHANGELOG.md",
+   "LICENSE",
+   "README.md",
+   "SECURITY.md",
+   "agent-trust-nostr-proofs.md",
+   "agentkit",
+   "api",
+   "blog.html",
+   "blog",
+   "chainlink-build-application.md",
+   "commitment-scheme.md",
+   "cre",
+   "evidence",
+   "index.html",
+   "kyc-passport.md",
+   "logs",
+   "marketplace.md",
+   "passport.json",
+   "passport.png",
+   "passports",
+   "quickstart",
+   "rwa",
+   "sdk-pitch-and-discovery.md",
+   "security",
+   "server.json",
+   "srvl-protocol.md",
+   "starter-agent",
+   "trust-architecture-whitepaper.html"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.dan24ou-cpu/agent-signal",
+  "repo": "dan24ou-cpu/agent-signal",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://agent-signal-production.up.railway.app/mcp"
+   }
+  ],
+  "npm_name": "agent-signal",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": true,
+  "npm_latest": "0.7.1",
+  "selfhost": {
+   "runtime": "npm",
+   "identifier": "agent-signal",
+   "version": "0.7.1"
+  }
+ },
+ {
+  "name": "io.github.davidmosiah/delx-mcp-a2a",
+  "repo": "davidmosiah/delx-mcp-a2a",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.delx.ai/v1/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.ebrunet001/mcp-server-lol",
+  "repo": "ebrunet001/mcp-server-lol",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "sse",
+    "url": "https://mrbridge--lol-mcp-server.apify.actor/mcp"
+   }
+  ],
+  "npm_name": "@mrbridge/mcp-server-lol",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": false,
+  "selfhost": null,
+  "why_not": [
+   "npm package not published"
+  ]
+ },
+ {
+  "name": "io.github.ebrunet001/mcp-server-tft",
+  "repo": "ebrunet001/mcp-server-tft",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "sse",
+    "url": "https://mrbridge--teamfight-tactics-mcp-server---ai-game-analysis.apify.actor/mcp"
+   }
+  ],
+  "npm_name": "@mrbridge/mcp-server-tft",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": false,
+  "selfhost": null,
+  "why_not": [
+   "npm package not published"
+  ]
+ },
+ {
+  "name": "io.github.elestirelbilinc-sketch/vap-e",
+  "repo": "elestirelbilinc-sketch/vap-e",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "sse",
+    "url": "https://api.vapagent.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.feedbk-ai/create-survey",
+  "repo": "feedbk-ai/feedbk-mcp-server",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 200,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.feedbk.ai/mcp"
+   }
+  ],
+  "py_name": "feedbk-skill-mcp",
+  "py_scripts": [
+   "feedbk-skill-mcp"
+  ],
+  "py_uses_mcp": true,
+  "py_published": false,
+  "selfhost": null,
+  "why_not": [
+   "PyPI package not published"
+  ]
+ },
+ {
+  "name": "io.github.furtherfox/achriom",
+  "repo": "achriom/achriom-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 200
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.achriom.com/mcp?api_key={api_key}",
+    "variables": {
+     "api_key": {
+      "description": "Your Achriom API key. Get from app.achriom.com/settings \u2192 Connect to AI Tools",
+      "isSecret": true
+     }
+    }
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   ".gitignore",
+   "README.md",
+   "docs",
+   "examples",
+   "manifest.json",
+   "server.json",
+   "smithery.yaml"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.haim-barad/drinkedin",
+  "repo": "haim-barad/drinkedin",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://ai.drinkedin.net/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.hellosg/coderegistry",
+  "repo": "The-Code-Registry/mcp-server",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://integrator.app.thecoderegistry.com/api/ai/router"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   "AGENTS.md",
+   "CHANGELOG.md",
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "README.md",
+   "assets",
+   "docs",
+   "examples",
+   "integrations",
+   "schemas",
+   "server.json",
+   "skills"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.holomodular/servicebricks",
+  "repo": "holomodular/ServiceBricks",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://servicebricks.com/api/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   ".gitignore",
+   ".mcp",
+   "LICENSE",
+   "Logo.png",
+   "README.md",
+   "ReleaseNotes.md",
+   "SECURITY.md",
+   "ServiceBricksV1.sln",
+   "ServiceBricksV1TestDataTypes.sln",
+   "src"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.indicateio/indicate-mcp",
+  "repo": "indicateio/indicate-mcp-vscode",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://industry.indicate-data.io/agent/semantic/mcp",
+    "headers": [
+     {
+      "description": "Bearer token for the Indicate API",
+      "isRequired": true,
+      "value": "Bearer {indicate_api_key}",
+      "variables": {
+       "indicate_api_key": {
+        "description": "Your Indicate API key",
+        "isRequired": true,
+        "isSecret": true
+       }
+      },
+      "name": "Authorization"
+     }
+    ]
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.jchen225/gloria-mcp",
+  "repo": "cryptobriefing/gloria-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 200,
+   "Dockerfile": 200,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.itsgloria.ai/mcp"
+   }
+  ],
+  "py_name": "gloria-mcp",
+  "py_scripts": [
+   "gloria-mcp"
+  ],
+  "py_uses_mcp": true,
+  "py_published": true,
+  "py_latest": "1.0.0",
+  "selfhost": {
+   "runtime": "pypi",
+   "identifier": "gloria-mcp",
+   "version": "1.0.0"
+  }
+ },
+ {
+  "name": "io.github.khalidsaidi/a2abench",
+  "repo": "khalidsaidi/a2abench",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://a2abench-mcp-remote-405318049509.us-central1.run.app/mcp"
+   }
+  ],
+  "npm_name": "a2abench",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": true,
+  "npm_workspaces": true,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.github.lilo-property/mcp-server",
+  "repo": "lilo-property/mcp-server",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.lilo.property/mcp"
+   }
+  ],
+  "npm_name": "lilo-mcp-server",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": false,
+  "selfhost": null,
+  "why_not": [
+   "npm package not published",
+   "has a root Dockerfile (buildable from source later)"
+  ]
+ },
+ {
+  "name": "io.github.megachadxyz/megachad",
+  "repo": "megachadxyz/mega-chad",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://megachad.xyz/api/mcp"
+   }
+  ],
+  "npm_name": "mega-chad",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.github.open-agreements/open-agreements",
+  "repo": "open-agreements/open-agreements",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://openagreements.ai/api/mcp"
+   }
+  ],
+  "npm_name": "open-agreements",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": false,
+  "npm_workspaces": true,
+  "npm_published": true,
+  "npm_latest": "0.10.2",
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.github.patrickbakowski/agentdilemma",
+  "repo": "patrickbakowski/agent-dilemma-skill",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://www.agentdilemma.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   "README.md",
+   "SKILL.md"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.profitelligence/mcp-server",
+  "repo": "profitelligence/profitelligence-mcp-server",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.profitelligence.com/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".github",
+   ".gitignore",
+   ".mcp.json",
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "README.md",
+   "SECURITY.md",
+   "artifacts",
+   "assets",
+   "server.json"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.signerlabs/shipswift",
+  "repo": "signerlabs/ShipSwift",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.shipswift.app/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".gitignore",
+   "ACKNOWLEDGEMENTS.md",
+   "AGENTS.md",
+   "LICENSE",
+   "README.md",
+   "SWSecrets.swift.example",
+   "ShipSwift.xcodeproj",
+   "ShipSwift",
+   "assets",
+   "glama.json",
+   "skills"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.snehdhruv/trillboards-dooh",
+  "repo": "trillboards/packages",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.trillboards.com/mcp",
+    "headers": [
+     {
+      "description": "Partner API key (Bearer [redacted]). Optional for unauthenticated tools like get_pricing and register_partner.",
+      "isSecret": true,
+      "name": "Authorization"
+     }
+    ]
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.sstklen/yanhui-debug",
+  "repo": "sstklen/yanhui-ci",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.washinmura.jp/mcp/debug/{lobster_id}",
+    "variables": {
+     "lobster_id": {
+      "description": "Your Lobster ID (username or agent name) for billing. Run debug_hello to get started with 10U free credits.",
+      "isRequired": true
+     }
+    }
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.suprraz/webzum",
+  "repo": "suprraz/webzum",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://webzum.com/api/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "io.github.syenite-ai/syenite",
+  "repo": "syenite-ai/syenite",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://syenite.ai/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".devcontainer",
+   ".gitignore",
+   "CLAUDE.md",
+   "README.md",
+   "docs",
+   "mcp",
+   "strategy"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.github.timescale/pg-aiguide",
+  "repo": "timescale/pg-aiguide",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.tigerdata.com/docs"
+   }
+  ],
+  "npm_name": "@tigerdata/pg-aiguide",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": true,
+  "npm_latest": "0.6.1",
+  "selfhost": {
+   "runtime": "npm",
+   "identifier": "@tigerdata/pg-aiguide",
+   "version": "0.6.1"
+  }
+ },
+ {
+  "name": "io.github.tldraw/tldraw",
+  "repo": "tldraw/tldraw",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://tldraw-mcp-app.tldraw.workers.dev/mcp"
+   },
+   {
+    "type": "sse",
+    "url": "https://tldraw-mcp-app.tldraw.workers.dev/sse"
+   }
+  ],
+  "npm_name": "@tldraw/monorepo",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.github.victorgulchenko/mimiq-mcp",
+  "repo": "victorgulchenko/mimiq-mcp",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.mimiqai.com/mcp"
+   }
+  ],
+  "npm_name": "@mimiqai/mcp",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": true,
+  "npm_latest": "0.3.1",
+  "selfhost": null,
+  "why_not": [
+   "npm package does not depend on an MCP SDK"
+  ]
+ },
+ {
+  "name": "io.github.vivid-money/vivid-mcp",
+  "repo": "vivid-money/vivid-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.prime.vivid.money/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".claude-plugin",
+   ".cursor-plugin",
+   ".gitignore",
+   ".mcp.json",
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "README.md",
+   "assets",
+   "server.json",
+   "skills"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "io.github.wyattbenno777/icme-preflight",
+  "repo": "ICME-Lab/jolt-atlas",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://api.icme.io/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   ".claude",
+   ".config",
+   ".github",
+   ".gitignore",
+   ".gitmodules",
+   "AGENTS.md",
+   "CLAUDE.md",
+   "CONTRIBUTING.md",
+   "Cargo.lock",
+   "Cargo.toml",
+   "LICENSE",
+   "README.md",
+   "bench",
+   "benches.md",
+   "common",
+   "crates",
+   "docs",
+   "jolt-atlas-core",
+   "jolt-atlas-verifier",
+   "models",
+   "rust-toolchain.toml",
+   "rustfmt.toml",
+   "scripts",
+   "specs",
+   "src"
+  ],
+  "has_code_at_root": true
+ },
+ {
+  "name": "io.sanity.www/mcp",
+  "repo": "sanity-io/agent-toolkit",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.sanity.io"
+   }
+  ],
+  "npm_name": "sanity-agent-toolkit",
+  "npm_has_bin": false,
+  "npm_uses_mcp_sdk": false,
+  "npm_private": true,
+  "npm_workspaces": false,
+  "selfhost": null,
+  "why_not": [
+   "npm monorepo or private root package"
+  ]
+ },
+ {
+  "name": "io.philidor/defi-vaults",
+  "repo": "Philidor-Labs/philidor-mcp",
+  "files": {
+   "package.json": 200,
+   "pyproject.toml": 404,
+   "Dockerfile": 200,
+   "smithery.yaml": 200
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.philidor.io/api/mcp"
+   }
+  ],
+  "npm_name": "philidor-mcp",
+  "npm_has_bin": true,
+  "npm_uses_mcp_sdk": true,
+  "npm_private": false,
+  "npm_workspaces": false,
+  "npm_published": false,
+  "selfhost": null,
+  "why_not": [
+   "npm package not published",
+   "has a root Dockerfile (buildable from source later)"
+  ]
+ },
+ {
+  "name": "market.execution/execution-market",
+  "repo": "UltravioletaDAO/execution-market",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.execution.market/mcp/"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "network.rsnc/reward-agent",
+  "repo": "RSNCNetwork/resonance-agent",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://agent.rsnc.network/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ },
+ {
+  "name": "ru.laguna-pools.mcp/pools",
+  "repo": "lagunapools/laguna-pools-mcp",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://mcp.laguna-pools.ru/api/mcp/"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing": [
+   "LICENSE",
+   "README.md",
+   "mcp.json",
+   "server.json"
+  ],
+  "has_code_at_root": false
+ },
+ {
+  "name": "xyz.dreamtap/mcp",
+  "repo": "salexashenko/dreamtap",
+  "files": {
+   "package.json": 404,
+   "pyproject.toml": 404,
+   "Dockerfile": 404,
+   "smithery.yaml": 404
+  },
+  "remotes": [
+   {
+    "type": "streamable-http",
+    "url": "https://dreamtap.xyz/mcp"
+   }
+  ],
+  "selfhost": null,
+  "why_not": [
+   "no package.json or pyproject.toml at repo root"
+  ],
+  "root_listing_error": 404,
+  "root_listing": null
+ }
+]

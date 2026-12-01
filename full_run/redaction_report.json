@@ -1,0 +1,58 @@
+{
+ "files": {
+  "corpus/march_github/mapping.json": {
+   "bearer_token": 1
+  },
+  "corpus/registry_2026-11-29/servers.jsonl.gz": {
+   "bearer_token": 151,
+   "other_key_prefix": 1,
+   "sk_key": 5
+  },
+  "data/fable_test_inputs.tar.gz:fable_test_inputs/batch_8.txt": {
+   "bearer_token": 1,
+   "private_key_block": 3
+  },
+  "data/probes.jsonl.gz": {
+   "github_token": 13,
+   "other_key_prefix": 1,
+   "sk_key": 17
+  },
+  "data/queries.jsonl.gz": {
+   "github_token": 1,
+   "sk_key": 1
+  },
+  "data/queries_raw.jsonl.gz": {
+   "github_token": 1,
+   "other_key_prefix": 1,
+   "sk_key": 1
+  },
+  "data/queries_screened_all.jsonl.gz": {
+   "github_token": 1,
+   "other_key_prefix": 1,
+   "sk_key": 1
+  },
+  "data/runs.jsonl.gz": {
+   "bearer_token": 27,
+   "github_token": 30,
+   "private_key_block": 6,
+   "secret_query_param": 12,
+   "sk_key": 27
+  },
+  "data/runs_cheap.jsonl.gz": {
+   "bearer_token": 5,
+   "github_token": 4,
+   "private_key_block": 1
+  },
+  "data/runs_rerun.jsonl.gz": {
+   "bearer_token": 1,
+   "private_key_block": 1
+  },
+  "sandbox/runs/results_full.jsonl.gz": {
+   "bearer_token": 238
+  },
+  "sandbox/runs/results_pilot.jsonl.gz": {
+   "bearer_token": 5
+  }
+ },
+ "total": 558
+}

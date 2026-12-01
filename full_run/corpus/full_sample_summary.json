@@ -1,0 +1,20 @@
+{
+ "seed": 1,
+ "n": 2000,
+ "frame": 64578,
+ "max_per_namespace": 2,
+ "by_kind": {
+  "remote": 1434,
+  "stdio": 566
+ },
+ "namespaces": 1908,
+ "frame_by_kind": {
+  "remote": 43280,
+  "stdio": 21298
+ },
+ "runtimes": {
+  "pypi": 176,
+  "npm": 368,
+  "oci": 22
+ }
+}

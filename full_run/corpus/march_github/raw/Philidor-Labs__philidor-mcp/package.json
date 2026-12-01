@@ -1,0 +1,47 @@
+{
+  "name": "philidor-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for DeFi vault risk analytics \u2014 search vaults, compare risks, analyze protocols using the Vector Risk Framework",
+  "license": "MIT",
+  "author": "Philidor Labs <philidorlabs@proton.me>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Philidor-Labs/philidor-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "defi",
+    "risk",
+    "vaults",
+    "ethereum",
+    "crypto",
+    "yield",
+    "model-context-protocol"
+  ],
+  "type": "module",
+  "bin": {
+    "philidor-mcp": "bin/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "tsconfig.json"
+  ],
+  "scripts": {
+    "start": "tsx src/stdio.ts",
+    "dev": "tsx watch src/stdio.ts",
+    "build": "tsc --noEmit",
+    "test": "tsx src/smoke.test.ts && tsx src/key-guard.test.ts && tsx src/check-policy.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "tsx": "^4.21.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5"
+  }
+}

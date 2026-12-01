@@ -1,0 +1,35 @@
+{
+  "name": "perplexity-search-mcp",
+  "version": "1.0.1",
+  "description": "Model Context Protocol server for Perplexity's web search",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "module": "./src/index.ts",
+  "scripts": {
+    "build": "npx @smithery/cli build",
+    "dev": "npx @smithery/cli dev",
+    "postbuild": "shx test -e dist/*.js && shx chmod +x dist/*.js || true",
+    "prepare": "npm run build",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "zod": "^4",
+    "zod-to-json-schema": "^3.23.5"
+  },
+  "devDependencies": {
+    "@smithery/cli": "^3.1.5",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^20.11.0",
+    "jest": "^29.7.0",
+    "shx": "^0.3.4",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.20.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

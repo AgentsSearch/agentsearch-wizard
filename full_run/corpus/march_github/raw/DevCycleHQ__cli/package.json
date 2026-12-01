@@ -1,0 +1,238 @@
+{
+    "name": "@devcycle/cli",
+    "version": "6.6.2",
+    "description": "DevCycle CLI Tool",
+    "author": "support@devcycle.com",
+    "bin": {
+        "dvc": "./bin/run",
+        "dvc-mcp": "./bin/mcp"
+    },
+    "homepage": "https://github.com/DevCycleHQ/cli",
+    "license": "MIT",
+    "mcpName": "io.github.DevCycleHQ/devcycle-mcp",
+    "main": "dist/index.js",
+    "repository": "DevCycleHQ/cli",
+    "files": [
+        "/bin",
+        "/dist",
+        "/npm-shrinkwrap.json",
+        "/oclif.manifest.json"
+    ],
+    "scripts": {
+        "build": "node scripts/fetch-install-prompts.js && shx rm -rf dist && tsc -b && oclif manifest",
+        "build:tar": "oclif pack tarballs --targets=linux-x64,linux-arm64,win32-x64,darwin-x64,darwin-arm64",
+        "build:worker": "cd mcp-worker && yarn build",
+        "deploy:worker:prod": "cd mcp-worker && yarn deploy:prod",
+        "deploy:worker:dev": "cd mcp-worker && yarn deploy:dev",
+        "dev:worker": "cd mcp-worker && yarn dev",
+        "measure:mcp-tokens": "ts-node scripts/measureMcpTokens.ts",
+        "format": "prettier --write \"src/**/*.{ts,js,json}\" \"test/**/*.{ts,js,json}\" \"test-utils/**/*.{ts,js,json}\" \"*.{ts,js,json,md}\"",
+        "format:check": "prettier --check \"src/**/*.{ts,js,json}\" \"test/**/*.{ts,js,json}\" \"test-utils/**/*.{ts,js,json}\" \"*.{ts,js,json,md}\"",
+        "lint": "eslint . --config eslint.config.mjs",
+        "postpack": "shx rm -f oclif.manifest.json npm-shrinkwrap.json package-lock.json",
+        "posttest": "yarn lint",
+        "prepack": "yarn build && oclif readme --multi && node scripts/generate-shrinkwrap.js",
+        "shrinkwrap": "node scripts/generate-shrinkwrap.js && yarn install",
+        "pretest": "yarn format:check",
+        "test": "vitest run --config vitest.config.ts && yarn workspace @devcycle/mcp-worker test",
+        "test:ci": "vitest run --config vitest.config.ts && yarn workspace @devcycle/mcp-worker test",
+        "validate:server": "mkdir -p .schema && curl -sSf https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json -o .schema/server.schema.json && ajv validate -c ajv-formats --spec=draft7 --strict=false -s .schema/server.schema.json -d server.json",
+        "test:update-snapshots": "vitest -u --config vitest.config.ts && yarn workspace @devcycle/mcp-worker test",
+        "version": "oclif readme --multi && git add README.md"
+    },
+    "dependencies": {
+        "@babel/parser": "7.28.0",
+        "@modelcontextprotocol/sdk": "1.32.0",
+        "@oclif/core": "2.16.0",
+        "@oclif/plugin-autocomplete": "2.3.10",
+        "@oclif/plugin-help": "6.2.27",
+        "@types/estraverse": "5.1.7",
+        "@types/inquirer": "8.2.10",
+        "@types/inquirer-autocomplete-prompt": "2.0.2",
+        "@types/js-yaml": "4.0.9",
+        "@types/validator": "13.12.2",
+        "@zodios/core": "10.9.6",
+        "axios": "^1.20.0",
+        "chalk": "4.1.2",
+        "class-transformer": "0.5.1",
+        "class-validator": "0.14.2",
+        "estraverse": "5.3.0",
+        "fuzzy": "0.1.3",
+        "inquirer": "8.2.6",
+        "inquirer-autocomplete-prompt": "2.0.1",
+        "js-sha256": "0.11.0",
+        "js-yaml": "^4.3.2",
+        "lodash": "4.18.1",
+        "minimatch": "9.0.9",
+        "open": "8.4.2",
+        "parse-diff": "0.9.0",
+        "recast": "0.21.5",
+        "reflect-metadata": "0.1.14",
+        "zod": "3.25.76"
+    },
+    "devDependencies": {
+        "@anthropic-ai/tokenizer": "^0.0.4",
+        "@babel/code-frame": "^7.27.1",
+        "@babel/core": "^7.29.6",
+        "@babel/generator": "^7.28.0",
+        "@babel/helper-validator-identifier": "^7.27.1",
+        "@babel/template": "^7.27.2",
+        "@babel/traverse": "^7.28.0",
+        "@babel/types": "^7.28.0",
+        "@eslint/js": "^9.18.0",
+        "@oclif/test": "^2.5.6",
+        "@types/minimatch": "^5.1.2",
+        "@types/node": "^20.19.0",
+        "@typescript-eslint/eslint-plugin": "^8.21.0",
+        "@typescript-eslint/parser": "^8.21.0",
+        "ajv": "^8.18.0",
+        "ajv-cli": "^5.0.0",
+        "ajv-formats": "^3.0.1",
+        "eslint": "^9.18.0",
+        "eslint-config-prettier": "^9.1.0",
+        "gpt-tokenizer": "^3.0.1",
+        "nock": "^13.5.6",
+        "oclif": "^3.17.2",
+        "openapi-zod-client": "^1.18.3",
+        "prettier": "^3.5.3",
+        "shx": "^0.3.4",
+        "sinon": "^19.0.2",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.7.2",
+        "typescript-eslint": "^8.21.0",
+        "vitest": "^4.1.12"
+    },
+    "oclif": {
+        "bin": "dvc",
+        "dirname": "devcycle",
+        "commands": "./dist/commands",
+        "plugins": [
+            "@oclif/plugin-help",
+            "@oclif/plugin-autocomplete"
+        ],
+        "helpClass": "./dist/help",
+        "topicSeparator": " ",
+        "topics": {
+            "login": {
+                "description": "Log in to DevCycle."
+            },
+            "features": {
+                "description": "Create, view, or modify Features with the Management API."
+            },
+            "variables": {
+                "description": "Create, view, or modify Variables with the Management API."
+            },
+            "projects": {
+                "description": "Create, or view Projects with the Management API."
+            },
+            "organizations": {
+                "description": "List or switch organizations."
+            },
+            "alias": {
+                "description": "Manage repository variable aliases."
+            },
+            "repo": {
+                "description": "Manage repository configuration."
+            },
+            "status": {
+                "description": "Check CLI status."
+            },
+            "targeting": {
+                "description": "Create, view, or modify Targeting Rules for a Feature with the Management API."
+            },
+            "generate": {
+                "description": "Generate Devcycle related files."
+            },
+            "identity": {
+                "description": "View or manage your DevCycle Identity."
+            },
+            "overrides": {
+                "description": "Create, view, or modify Overrides for a Project with the Management API."
+            }
+        }
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "bugs": "https://github.com/DevCycleHQ/cli/issues",
+    "keywords": [
+        "oclif"
+    ],
+    "types": "dist/index.d.ts",
+    "packageManager": "yarn@4.9.2",
+    "workspaces": [
+        "mcp-worker"
+    ],
+    "resolutions": {
+        "glob@npm:^10.2.2": "^14.0.2",
+        "glob@npm:^10.3.10": "^14.0.2",
+        "glob@npm:^13.0.0": "^14.0.2",
+        "axios@npm:^1.13.6": "^1.20.0",
+        "axios@npm:^1.6.0": "^1.20.0",
+        "tmp": "^0.2.6",
+        "shell-quote": "^1.11.0",
+        "yeoman-environment": "^6.0.1",
+        "uuid@npm:8.0.0": "^11.1.1",
+        "ip-address": "^10.7.4",
+        "@types/estree": "1.0.5",
+        "estraverse": "5.3.0",
+        "fast-json-patch": "3.1.1",
+        "validator": "^13.15.20",
+        "minimatch@npm:^3.0.4": "^3.1.4",
+        "minimatch@npm:^3.1.1": "^3.1.4",
+        "minimatch@npm:^3.1.2": "^3.1.4",
+        "minimatch@npm:^5.0.1": "^5.1.8",
+        "minimatch@npm:^7.2.0": "^7.4.8",
+        "rollup@npm:^4.43.0": "^4.59.0",
+        "agents/@modelcontextprotocol/sdk": "1.32.0",
+        "flatted": "^3.4.2",
+        "undici": "^7.30.1",
+        "tar": "^7.5.21",
+        "@tootallnate/once": "^3.0.1",
+        "diff@npm:^4.0.1": "^4.0.4",
+        "handlebars@npm:^4.7.7": "^4.7.10",
+        "path-to-regexp@npm:^8.0.0": "^8.4.0",
+        "path-to-regexp@npm:^8.1.0": "^8.4.0",
+        "brace-expansion@npm:^1.1.7": "^1.1.21",
+        "brace-expansion@npm:^1.1.16": "^1.1.21",
+        "brace-expansion@npm:^2.0.1": "^2.1.7",
+        "brace-expansion@npm:^2.0.2": "^2.1.7",
+        "brace-expansion@npm:^2.1.2": "^2.1.7",
+        "brace-expansion@npm:^5.0.5": "^5.0.12",
+        "picomatch@npm:^2.3.1": "^2.3.2",
+        "picomatch@npm:^4.0.2": "^4.0.4",
+        "picomatch@npm:^4.0.3": "^4.0.4",
+        "hono": "^4.13.5",
+        "@hono/node-server": "^2.0.5",
+        "sharp": "^0.35.5",
+        "follow-redirects": "^1.16.0",
+        "vite@npm:^5.0.0 || ^6.0.0 || ^7.0.0-0": "^7.3.2",
+        "lodash": "^4.18.1",
+        "postcss": "^8.5.18",
+        "fast-uri@npm:^3.0.1": "3.1.9",
+        "sigstore@npm:^1.3.0": "^4.1.1",
+        "qs@npm:^6.14.0": "^6.16.0",
+        "qs@npm:^6.14.1": "^6.16.0",
+        "qs@npm:^6.15.2": "^6.16.0",
+        "ws@npm:8.18.0": "^8.20.1",
+        "ws@npm:^8.17.1": "^8.20.1",
+        "js-yaml@npm:^3.13.1": "^3.15.2",
+        "js-yaml@npm:^3.14.0": "^3.15.2",
+        "js-yaml@npm:^3.14.1": "^3.15.2",
+        "js-yaml@npm:^3.15.0": "^3.15.2",
+        "nanoid@npm:^3.3.16": "^3.3.17",
+        "nanoid@npm:^5.1.6": "^5.1.16",
+        "@babel/core@npm:^7.20.12": "^7.29.6",
+        "form-data@npm:^4.0.5": "^4.0.6",
+        "esbuild@npm:0.27.3": "^0.28.1",
+        "body-parser@npm:^2.2.1": "^2.4.0",
+        "js-yaml@npm:^4.1.0": "^4.3.2",
+        "js-yaml@npm:^4.2.0": "^4.3.2",
+        "browserslist@npm:^4.24.0": "^4.28.9",
+        "@humanfs/node@npm:^0.16.6": "^0.16.8",
+        "postcss-selector-parser@npm:^7.0.0": "^7.1.6",
+        "source-map-js": "^1.2.2",
+        "proxy-addr": "^2.0.8",
+        "zod@npm:^3.25 || ^4.0": "^4.6.6"
+    }
+}

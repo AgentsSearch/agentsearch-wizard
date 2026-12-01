@@ -1,0 +1,243 @@
+{
+ "coverage": {
+  "remote": {
+   "runs": 436,
+   "connected": 433,
+   "callable": 427,
+   "used_a_tool": 194
+  },
+  "stdio": {
+   "runs": 164,
+   "connected": 159,
+   "callable": 159,
+   "used_a_tool": 77
+  },
+  "all": {
+   "runs": 600,
+   "connected": 592,
+   "callable": 586,
+   "used_a_tool": 271
+  }
+ },
+ "run_errors": {
+  "MCPError": 16,
+  "RuntimeError": 12,
+  "ReadTimeout": 3
+ },
+ "executor_cost": {
+  "gpt-5.2-2025-12-11": {
+   "runs_with_calls": 580,
+   "usd": 7.757,
+   "usd_per_run": 0.01337,
+   "mean_prompt_tokens": 6529.0
+  },
+  "gpt-5.4-mini-2026-03-17": {
+   "runs_with_calls": 580,
+   "usd": 2.238,
+   "usd_per_run": 0.00386,
+   "mean_prompt_tokens": 8011.0
+  }
+ },
+ "judge_cost": {
+  "gpt-5.2-2025-12-11": {
+   "calls": 1178,
+   "usd": 1.939
+  },
+  "gpt-5.4-mini-2026-03-17": {
+   "calls": 1178,
+   "usd": 0.783
+  },
+  "gpt-5.4-nano-2026-03-17": {
+   "calls": 1177,
+   "usd": 0.2
+  }
+ },
+ "total_usd": 12.98,
+ "executor_agreement": {
+  "pairs": 600,
+  "relevant_rate": {
+   "gpt-5.2-2025-12-11": 0.028,
+   "gpt-5.4-mini-2026-03-17": 0.028
+  },
+  "agreement": 0.983,
+  "kappa": 0.6973060236101286,
+  "kappa_ci": [
+   0.488,
+   0.853
+  ]
+ },
+ "judge_vs_reference": {
+  "gpt-5.4-mini-2026-03-17": {
+   "n": 586,
+   "binary_agreement": 0.973,
+   "kappa": 0.6536898869764358,
+   "kappa_ci": [
+    0.473,
+    0.793
+   ],
+   "weighted_kappa_5pt": 0.7909720044894603
+  },
+  "gpt-5.4-nano-2026-03-17": {
+   "n": 585,
+   "binary_agreement": 0.969,
+   "kappa": 0.5105967651979918,
+   "kappa_ci": [
+    0.293,
+    0.682
+   ],
+   "weighted_kappa_5pt": 0.7040784065760355
+  }
+ },
+ "judge_vs_fable": {
+  "n_labelled": 150,
+  "relevant_rate": 0.1,
+  "gpt-5.2-2025-12-11": {
+   "n": 150,
+   "kappa": 0.79020979020979,
+   "kappa_ci": [
+    0.608,
+    0.93
+   ],
+   "agreement": 0.96,
+   "weighted_kappa_5pt": 0.8466571253322428,
+   "confusion_ref_rows_judge_cols": [
+    [
+     131,
+     4
+    ],
+    [
+     2,
+     13
+    ]
+   ]
+  },
+  "gpt-5.4-mini-2026-03-17": {
+   "n": 150,
+   "kappa": 0.6625766871165641,
+   "kappa_ci": [
+    0.462,
+    0.834
+   ],
+   "agreement": 0.927,
+   "weighted_kappa_5pt": 0.7928534438114967,
+   "confusion_ref_rows_judge_cols": [
+    [
+     126,
+     9
+    ],
+    [
+     2,
+     13
+    ]
+   ]
+  },
+  "gpt-5.4-nano-2026-03-17": {
+   "n": 150,
+   "kappa": 0.5038167938931299,
+   "kappa_ci": [
+    0.247,
+    0.715
+   ],
+   "agreement": 0.913,
+   "weighted_kappa_5pt": 0.7182817182817183,
+   "confusion_ref_rows_judge_cols": [
+    [
+     129,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ]
+  }
+ },
+ "pools": {
+  "complete": 30,
+  "relevant_per_query": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   4,
+   1,
+   1,
+   0,
+   0,
+   2,
+   1,
+   0,
+   1
+  ],
+  "no_relevant": 17,
+  "all_relevant": 0,
+  "ndcg5_on_nondegenerate": {
+   "hybrid": 0.805,
+   "bm25": 0.797,
+   "dense": 0.797,
+   "random": 0.159
+  },
+  "n_nondegenerate": 13
+ },
+ "description_gap": {
+  "queries": 30,
+  "seed_in_pool": 29,
+  "seed_rank_in_pool": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   2,
+   5,
+   6
+  ],
+  "seed_completes_own_query": 9,
+  "queries_with_any_relevant": 13,
+  "queries_where_only_relevant_is_seed": 8,
+  "top1_by_description_relevant": 11,
+  "precision_at": {
+   "1": 0.367,
+   "5": 0.087,
+   "20": 0.028
+  }
+ }
+}

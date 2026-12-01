@@ -1,0 +1,84 @@
+# Achriom MCP Server - Smithery Configuration
+# https://smithery.ai/docs
+
+name: achriom
+displayName: Achriom
+description: |
+  The media memory layer for AI agents and their humans. Track, analyze, curate
+  lists, and get recommendations across books, movies, music, TV shows, anime,
+  podcasts, games, and manga with an AI librarian that knows your taste.
+
+# Achriom is a remote hosted server - not built/deployed by Smithery
+runtime: remote
+
+# Connection configuration
+startCommand:
+  type: http
+  url: https://mcp.achriom.com/mcp
+
+  # No user-provided config needed — auth is OAuth
+  configSchema:
+    type: object
+    properties: {}
+    required: []
+
+# Authentication methods supported
+authentication:
+  oauth:
+    supported: true
+    provider: achriom
+    authorize: "https://www.achriom.com/oauth/authorize"
+    obtain: "Sign in with your Achriom account at www.achriom.com/connect"
+
+# Server capabilities
+capabilities:
+  tools: 55
+  prompts: 15
+  resources: true
+
+# Categorization
+categories:
+  - media
+  - productivity
+  - entertainment
+  - library
+  - recommendations
+
+tags:
+  - books
+  - movies
+  - music
+  - albums
+  - tv-shows
+  - anime
+  - podcasts
+  - games
+  - manga
+  - lists
+  - ai-librarian
+  - collection-tracking
+  - recommendations
+  - apple-music
+  - youtube
+
+# Requirements
+requirements:
+  account: true
+  subscription:
+    required: false
+    notes: "Free account required. MCP access included on all plans."
+    free_tier: true
+
+# Links
+links:
+  homepage: https://www.achriom.com
+  documentation: https://www.achriom.com/mcp
+  signup: https://www.achriom.com/signup
+  support: mailto:hello@achriom.com
+  repository: https://github.com/achriom/achriom-mcp
+
+# Publisher info
+publisher:
+  name: Achriom
+  url: https://www.achriom.com
+  email: hello@achriom.com

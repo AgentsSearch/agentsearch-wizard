@@ -1,0 +1,586 @@
+{
+ "a_remote": {
+  "label": "March GitHub servers, their own remote URL",
+  "n": 63,
+  "usable": 42,
+  "rate": 0.6666666666666666,
+  "ci": [
+   0.5436701013442413,
+   0.7705055018729168
+  ],
+  "answered_zero_tools": 0,
+  "causes": {
+   "auth_required": 8,
+   "http_not_found": 5,
+   "dns_connect": 4,
+   "payment_required": 2,
+   "rate_limited": 1,
+   "http_server_error": 1
+  },
+  "median_tools": 14,
+  "median_seconds_usable": 0.8,
+  "retried_exe": 0,
+  "retried_exe_ok": 0,
+  "retried_mcp_v1": 0,
+  "retried_mcp_v1_ok": 0,
+  "oom_retried": 0,
+  "oom_retried_ok": 0,
+  "remote_fallbacks_ok": 2
+ },
+ "a_selfhost": {
+  "label": "March GitHub servers, self-hosted from a published package",
+  "n": 5,
+  "usable": 3,
+  "rate": 0.6,
+  "ci": [
+   0.23071993220883708,
+   0.8823817688407467
+  ],
+  "answered_zero_tools": 0,
+  "causes": {
+   "entrypoint_unknown": 1,
+   "needs_local_service": 1
+  },
+  "median_tools": 14,
+  "median_seconds_usable": 7.2,
+  "retried_exe": 0,
+  "retried_exe_ok": 0,
+  "retried_mcp_v1": 1,
+  "retried_mcp_v1_ok": 1,
+  "oom_retried": 0,
+  "oom_retried_ok": 0,
+  "remote_fallbacks_ok": 0,
+  "by_runtime": {
+   "npm": [
+    1,
+    3
+   ],
+   "pypi": [
+    2,
+    2
+   ],
+   "oci": [
+    0,
+    0
+   ]
+  }
+ },
+ "b_stdio_keyless": {
+  "label": "Registry sample: stdio package, no required secret",
+  "n": 300,
+  "usable": 231,
+  "rate": 0.77,
+  "ci": [
+   0.7191436245386645,
+   0.8140289232625583
+  ],
+  "answered_zero_tools": 0,
+  "causes": {
+   "needs_config": 14,
+   "exited_without_handshake": 12,
+   "crashed": 10,
+   "install_failed": 8,
+   "broken_package": 8,
+   "needs_secret": 5,
+   "entrypoint_unknown": 3,
+   "missing_extra": 2,
+   "binary_incompatible": 2,
+   "timeout": 2,
+   "needs_host_tool": 2,
+   "oom": 1
+  },
+  "median_tools": 7,
+  "median_seconds_usable": 11.0,
+  "retried_exe": 9,
+  "retried_exe_ok": 6,
+  "retried_mcp_v1": 16,
+  "retried_mcp_v1_ok": 12,
+  "oom_retried": 7,
+  "oom_retried_ok": 4,
+  "remote_fallbacks_ok": 0,
+  "by_runtime": {
+   "npm": [
+    169,
+    212
+   ],
+   "pypi": [
+    58,
+    80
+   ],
+   "oci": [
+    4,
+    8
+   ]
+  },
+  "usable_namespaces": 161,
+  "usable_top_namespaces": [
+   [
+    "io.github.mrfentmen",
+    39
+   ],
+   [
+    "io.github.pipeworx-io",
+    15
+   ],
+   [
+    "io.github.CloudCorpRecords",
+    12
+   ],
+   [
+    "io.github.gabrielmahia",
+    3
+   ],
+   [
+    "io.github.CYAN-ECLIPSE-TECHNOLOGIES-LLC",
+    2
+   ]
+  ]
+ },
+ "c_remote_open": {
+  "label": "Registry sample: remote, no declared auth",
+  "n": 300,
+  "usable": 175,
+  "rate": 0.5833333333333334,
+  "ci": [
+   0.5268345519290606,
+   0.6377248764046503
+  ],
+  "answered_zero_tools": 0,
+  "causes": {
+   "auth_required": 97,
+   "dns_connect": 8,
+   "http_not_found": 8,
+   "http_server_error": 6,
+   "protocol_error": 3,
+   "redirect_cross_origin": 2,
+   "timeout": 1
+  },
+  "median_tools": 7,
+  "median_seconds_usable": 0.6,
+  "retried_exe": 0,
+  "retried_exe_ok": 0,
+  "retried_mcp_v1": 0,
+  "retried_mcp_v1_ok": 0,
+  "oom_retried": 0,
+  "oom_retried_ok": 0,
+  "remote_fallbacks_ok": 0,
+  "usable_namespaces": 132,
+  "usable_top_namespaces": [
+   [
+    "io.github.sadri-dridi",
+    17
+   ],
+   [
+    "io.github.mcp-dir",
+    9
+   ],
+   [
+    "io.usefulapi",
+    9
+   ],
+   [
+    "io.github.pipeworx-io",
+    8
+   ],
+   [
+    "io.github.theluckystrike",
+    4
+   ]
+  ]
+ },
+ "s_route_a": {
+  "label": "March Smithery servers, vendor's own URL",
+  "n": 2,
+  "usable": 2,
+  "rate": 1.0,
+  "ci": [
+   0.34237195288961925,
+   1.0
+  ],
+  "answered_zero_tools": 0,
+  "causes": {},
+  "median_tools": 2,
+  "median_seconds_usable": 0.9,
+  "retried_exe": 0,
+  "retried_exe_ok": 0,
+  "retried_mcp_v1": 0,
+  "retried_mcp_v1_ok": 0,
+  "oom_retried": 0,
+  "oom_retried_ok": 0,
+  "remote_fallbacks_ok": 0
+ },
+ "s_route_b": {
+  "label": "March Smithery servers, self-hosted",
+  "n": 6,
+  "usable": 3,
+  "rate": 0.5,
+  "ci": [
+   0.18761280689940868,
+   0.8123871931005913
+  ],
+  "answered_zero_tools": 0,
+  "causes": {
+   "needs_secret": 2,
+   "exited_without_handshake": 1
+  },
+  "median_tools": 2,
+  "median_seconds_usable": 9.8,
+  "retried_exe": 0,
+  "retried_exe_ok": 0,
+  "retried_mcp_v1": 0,
+  "retried_mcp_v1_ok": 0,
+  "oom_retried": 0,
+  "oom_retried_ok": 0,
+  "remote_fallbacks_ok": 0,
+  "by_runtime": {
+   "npm": [
+    3,
+    6
+   ],
+   "pypi": [
+    0,
+    0
+   ],
+   "oci": [
+    0,
+    0
+   ]
+  }
+ },
+ "march_github_either": {
+  "servers": 65,
+  "with_a_target": 63,
+  "usable_either_route": 43
+ },
+ "march_smithery": {
+  "servers": 24,
+  "recovered": 3,
+  "route_a_tried": 2,
+  "route_a_usable": 2,
+  "route_b_tried": 6,
+  "route_b_usable": 3,
+  "rows": [
+   {
+    "server": "LinkupPlatform/linkup-mcp-server",
+    "march_auth": "required",
+    "route_a": null,
+    "route_b": "needs_secret",
+    "route_b_package": "linkup-mcp-server"
+   },
+   {
+    "server": "exa",
+    "march_auth": "none",
+    "route_a": "usable",
+    "route_b": "usable",
+    "route_b_package": "exa-mcp-server"
+   },
+   {
+    "server": "brave",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": "needs_secret",
+    "route_b_package": "@brave/brave-search-mcp-server"
+   },
+   {
+    "server": "exa-labs/websets-mcp-server",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "Nekzus/npm-sentinel-mcp",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": "usable",
+    "route_b_package": "@nekzus/mcp-server"
+   },
+   {
+    "server": "arjunkmrm/perplexity-search",
+    "march_auth": "required",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "linxule/lotus-wisdom-mcp",
+    "march_auth": "none",
+    "route_a": "usable",
+    "route_b": "usable",
+    "route_b_package": "lotus-wisdom-mcp"
+   },
+   {
+    "server": "ta-mcp/technical-analysis-mcp",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "devbrother2024/my-mcp-server-250925",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "CaullenOmdahl/nextjs-react-tailwind-assistant",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "fuddyduddy/kyrgyz-news-mcp",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "enji/ai-marketing-agent",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "shawnnygoh/arxiv-scout",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "chuhuoyuan/cloudflare",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "supercolony/supercolony-mcp",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "sgroy10/speclock",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": "exited_without_handshake",
+    "route_b_package": "speclock"
+   },
+   {
+    "server": "wtf-just-happened/stock-moves-explained",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "synthetic-ci/vibe-marketing",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "king-of-the-grackles/discourse-forum-mcp",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "janwilmake/competitive-analysis-demo",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "stackdump/pflow-pilot",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "kongyo2/zod",
+    "march_auth": "none",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "elijahdev0/mcp-runware",
+    "march_auth": "required",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   },
+   {
+    "server": "INSIDE-HAIR/mcp-google-meet-and-calendar",
+    "march_auth": "optional",
+    "route_a": null,
+    "route_b": null,
+    "route_b_package": null
+   }
+  ]
+ },
+ "projection": {
+  "stdio_keyless_frame": 21298,
+  "stdio_usable_est": [
+   16399.46,
+   15316.320915424478,
+   17337.188007645967
+  ],
+  "remote_only_frame": 43280,
+  "remote_only_usable_est": [
+   25246.666666666668,
+   22801.399407489742,
+   27600.732650793263
+  ],
+  "total_usable_est": [
+   41646.12666666666,
+   38117.72032291422,
+   44937.92065843923
+  ]
+ },
+ "registry": {
+  "raw_entries": 301547,
+  "latest_active_servers": 76115,
+  "namespaces": 46542,
+  "top_namespaces": [
+   [
+    "io.github.mrfentmen",
+    4295
+   ],
+   [
+    "io.github.sadri-dridi",
+    2366
+   ],
+   [
+    "io.github.pipeworx-io",
+    1936
+   ],
+   [
+    "io.usefulapi",
+    1506
+   ],
+   [
+    "io.github.mcp-dir",
+    1120
+   ],
+   [
+    "io.github.CloudCorpRecords",
+    607
+   ],
+   [
+    "dev.cotlet",
+    493
+   ],
+   [
+    "io.github.theluckystrike",
+    429
+   ],
+   [
+    "io.github.Evozim",
+    375
+   ],
+   [
+    "ai.smithery",
+    213
+   ]
+  ],
+  "with_github_repo": 47772,
+  "with_any_package": 28525,
+  "with_any_remote": 51936,
+  "frame_stdio_keyless": 21298,
+  "frame_stdio_keyless_by_runtime": {
+   "npm": 16142,
+   "pypi": 4526,
+   "oci": 630
+  },
+  "frame_remote_open": 46970,
+  "provider_shutdown_remote_only": 217,
+  "provider_shutdown_any_remote": 218,
+  "provider_shutdown_not_self_hostable": 217,
+  "frame_either": 64578,
+  "frame_neither": 11537
+ },
+ "mass_publishers": {
+  "namespaces_ge50": 50,
+  "servers_in_them": 17126,
+  "top": [
+   [
+    "io.github.mrfentmen",
+    4295
+   ],
+   [
+    "io.github.sadri-dridi",
+    2366
+   ],
+   [
+    "io.github.pipeworx-io",
+    1936
+   ],
+   [
+    "io.usefulapi",
+    1506
+   ],
+   [
+    "io.github.mcp-dir",
+    1120
+   ],
+   [
+    "io.github.CloudCorpRecords",
+    607
+   ],
+   [
+    "dev.cotlet",
+    493
+   ],
+   [
+    "io.github.theluckystrike",
+    429
+   ]
+  ]
+ },
+ "one_per_namespace_projection": {
+  "b_stdio_keyless": {
+   "namespaces": 10241,
+   "usable_est": [
+    7705.133333333333,
+    7064.4187246671345,
+    8252.983621742545
+   ],
+   "big_rate": 0.8111111111111111,
+   "other_rate": 0.7523809523809524,
+   "other_ci": [
+    0.6898172761124045,
+    0.8058767329110971
+   ],
+   "n_big": 90,
+   "n_other": 210
+  },
+  "c_remote_open": {
+   "namespaces": 29503,
+   "usable_est": [
+    14995.326446280991,
+    13147.748809985364,
+    16835.28386145836
+   ],
+   "big_rate": 0.896551724137931,
+   "other_rate": 0.5082644628099173,
+   "other_ci": [
+    0.4456410809065303,
+    0.5706295583994292
+   ],
+   "n_big": 58,
+   "n_other": 242
+  }
+ }
+}
